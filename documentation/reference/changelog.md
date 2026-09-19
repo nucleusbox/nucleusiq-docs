@@ -31,6 +31,7 @@ Unchanged: `nucleusiq-openai` 0.7.1, `nucleusiq-openai-compatible` 0.1.0, `nucle
 ### Documentation
 
 - **[v0.7.14 release notes](release-notes/v0.7.14.md)** — full harness deep-dive
+- **[Autonomous mode](../python/nucleusiq/guides/autonomous-mode.md)** — why the changes were needed and what improved
 - **[Execution modes](../python/nucleusiq/execution-modes.md)** — gearbox + loop
 - **[Autonomous workflow](../python/nucleusiq/examples/autonomous-workflow.md)** — invoice example
 - **[Observability](../python/nucleusiq/observability/index.md)** — `RunReport` / analyzer

@@ -12,6 +12,7 @@ Detailed practical examples for common NucleusIQ workflows.
 ## Workflows
 
 - [File workflow](file-workflow.md) — Search, read, and extract from files
+- [Autonomous mode guide](../guides/autonomous-mode.md) — why the harness changed, what improved, and current APIs
 - [Autonomous workflow](autonomous-workflow.md) — Invoice extraction with `Task.resources`, enforced schema, and `diagnostics` (v0.7.14)
 
 ## Observability

@@ -85,12 +85,13 @@ asyncio.run(main())
 
 ## Gear 3: AUTONOMOUS mode
 
-Complex multi-step task with Critic verification:
+Complex multi-step task with Critic verification. Declare `Task.resources` when the job is about known documents. Read `result.parsed` when you set `response_format`. Full write-up: [Autonomous mode](../guides/autonomous-mode.md).
 
 ```python
 import asyncio
 from nucleusiq.agents import Agent
 from nucleusiq.agents.config import AgentConfig, ExecutionMode
+from nucleusiq.agents.task import Task
 from nucleusiq.prompts.zero_shot import ZeroShotPrompt
 from nucleusiq.tools.decorators import tool
 from nucleusiq_gemini import BaseGemini, GeminiLLMParams, GeminiThinkingConfig
@@ -119,12 +120,14 @@ async def main():
         ),
     )
     result = await agent.execute(
-        {
-            "id": "g3",
-            "objective": "Compare the economic impact of AI adoption in healthcare vs manufacturing.",
-        }
+        Task(
+            id="g3",
+            objective="Compare the economic impact of AI adoption in healthcare vs manufacturing.",
+        )
     )
+    print(result.termination_reason)
     print(result.output)
+    print(result.diagnostics.explain())
 
 asyncio.run(main())
 ```
@@ -179,6 +182,7 @@ See [Gemini provider guide — Mixing native and custom tools](../guides/gemini-
 
 ## See also
 
+- [Autonomous mode](../guides/autonomous-mode.md) — v0.7.14 harness (why + what improved)
 - [Gemini provider guide](../guides/gemini-provider.md) — Full Gemini documentation
 - [Basic agent example](basic-agent.md) — OpenAI-based example
 - [Context management](../context-management.md) — Context window management

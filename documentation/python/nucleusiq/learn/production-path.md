@@ -99,7 +99,7 @@ Only use Autonomous mode when you need:
 - Targeted correction (Refiner)
 - Validation pipeline
 
-When the job is about a known set of documents, declare `Task.resources` and read `result.diagnostics.coverage`. A residual gap can abstain with `evidence_gate_enforce=True`. See [Autonomous workflow](../examples/autonomous-workflow.md).
+When the job is about a known set of documents, declare `Task.resources` and read `result.diagnostics.coverage`. A residual gap can abstain with `evidence_gate_enforce=True`. Full write-up: [Autonomous mode](../guides/autonomous-mode.md). Copy-paste: [Autonomous workflow](../examples/autonomous-workflow.md).
 
 ## 7. Plan for provider portability
 

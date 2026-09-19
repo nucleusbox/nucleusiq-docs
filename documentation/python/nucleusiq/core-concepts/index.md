@@ -6,6 +6,7 @@ Core mental model and architecture for NucleusIQ.
 - [Tasks](tasks.md) — `Task.resources` + rendered `context` (v0.7.14)
 - [Production architecture](production-architecture.md)
 - [Execution modes](../execution-modes.md) — Gearbox + v0.7.14 harness guarantees
+- [Autonomous mode](../guides/autonomous-mode.md) — why the harness changed, what improved, examples
 - [LLM and providers](llm.md)
 - [Models](../models.md)
 - [Providers](../providers.md)

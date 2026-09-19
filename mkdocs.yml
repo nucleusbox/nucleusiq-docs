@@ -86,6 +86,7 @@ nav:
     - Strategy: python/nucleusiq/guides/strategy.md
     - Agent: python/nucleusiq/guides/agent.md
     - Agent Config: python/nucleusiq/guides/agent-config.md
+    - Autonomous mode: python/nucleusiq/guides/autonomous-mode.md
     - MCP Integration: python/nucleusiq/guides/mcp-integration.md
     - File handling: python/nucleusiq/guides/file-handling.md
     - Provider guides:

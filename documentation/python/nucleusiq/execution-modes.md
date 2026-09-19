@@ -196,7 +196,9 @@ async def main():
 asyncio.run(main())
 ```
 
-Use Autonomous for complex, high-stakes tasks where correctness matters more than speed. Declare `Task.resources` when the job is about a known set of documents — the Decomposer, coverage follow-up, and Critic all use that list. Full copy-paste: [Autonomous workflow](examples/autonomous-workflow.md).
+Use Autonomous for complex, high-stakes tasks where correctness matters more than speed. Declare `Task.resources` when the job is about a known set of documents — the Decomposer, coverage follow-up, and Critic all use that list.
+
+Canonical write-up (why 0.7.14 existed, what improved, examples): [Autonomous mode](guides/autonomous-mode.md). Copy-paste: [Autonomous workflow](examples/autonomous-workflow.md).
 
 ### What happens under the hood
 
@@ -277,5 +279,6 @@ See [Context management](context-management.md) for details.
 - [Context management](context-management.md) — Context window management
 - [Tools](tools.md) — Built-in tools, `@tool` decorator, and provider native tools
 - [Strategy guide](guides/strategy.md) — Detailed mode selection guidance
+- [Autonomous mode](guides/autonomous-mode.md) — why the harness changed and how to use it
 - [Examples: Autonomous workflow](examples/autonomous-workflow.md) — Invoice extraction with `Task.resources`, schema, and diagnostics
 - [v0.7.14 release notes](../../reference/release-notes/v0.7.14.md) — What strengthened the harness

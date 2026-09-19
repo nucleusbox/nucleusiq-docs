@@ -7,6 +7,7 @@ Implementation-focused guides for common production patterns.
 - [Strategy](strategy.md) — Gearbox strategy and mode selection
 - [Agent guide](agent.md) — Agent lifecycle and configuration
 - [Agent config guide](agent-config.md) — `AgentConfig` deep dive
+- [Autonomous mode](autonomous-mode.md) — **v0.7.14 harness**: why the changes existed, what improved, and current examples
 - [MCP integration](mcp-integration.md) — **Model Context Protocol** universal adapter — **🟢 `nucleusiq-mcp` 0.1.1 Stable**, `nucleusiq>=0.7.12`, `mcp>=1.28.1` + legacy OpenAI server-side path
 - [File handling](file-handling.md) — Attachment vs Tool vs Both
 

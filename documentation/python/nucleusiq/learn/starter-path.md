@@ -17,6 +17,7 @@ A step-by-step learning sequence for new NucleusIQ users.
 
 - [Execution modes](../execution-modes.md) — Direct, Standard, Autonomous
 - Start with **STANDARD** (the default) — add tools and let the agent iterate
+- Then [Autonomous mode](../guides/autonomous-mode.md) when you need Critic/Refiner, `Task.resources`, and a named stop
 
 ## 4. Add memory
 

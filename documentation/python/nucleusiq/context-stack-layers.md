@@ -50,7 +50,7 @@ So **L0–L3** are entirely about **the visible chat transcript + backing store*
 1. **Synthesis** — final LLM call without tools when `enable_synthesis=True` (Standard/streaming paths and related autonomous flows).
 2. **`SynthesisPackage`** — deterministic bundle from workspace + evidence for package-aware synthesis (v0.7.8+).
 3. **`AgentResult`** — structured outcome; **`metadata`** may carry `workspace`, `evidence`, `document_search`, `phase_control`, `context_activation`, `synthesis_package` when populated.
-4. **Autonomous verification** — Critic/Refiner loops consume the evolving trace and package-aware critique where wired — documented under [Execution modes — Autonomous](execution-modes.md#autonomous).
+4. **Autonomous verification** — Critic/Refiner loops consume the evolving trace and package-aware critique where wired — [Autonomous mode](guides/autonomous-mode.md), [Execution modes — Autonomous](execution-modes.md#autonomous).
 
 ---
 

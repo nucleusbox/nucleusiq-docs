@@ -20,7 +20,7 @@ config = AgentConfig(execution_mode=ExecutionMode.STANDARD)
 
 - Start with **STANDARD** for most use cases.
 - Use **DIRECT** when latency and cost are critical and workflow is simple.
-- Use **AUTONOMOUS** for decomposition/verification-heavy tasks. Declare `Task.resources` when the job is about a known set of documents. Every run now ends with `result.termination_reason` and `result.diagnostics` (v0.7.14).
+- Use **AUTONOMOUS** for decomposition/verification-heavy tasks. Declare `Task.resources` when the job is about a known set of documents. Every run now ends with `result.termination_reason` and `result.diagnostics` (v0.7.14). Full guide: [Autonomous mode](autonomous-mode.md).
 
 ## Production guardrails
 

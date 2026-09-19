@@ -49,6 +49,8 @@ pip install --upgrade nucleusiq-ollama nucleusiq-anthropic
 
 `result.output` / `str(result)` still return the raw text.
 
+Why each change existed and how to use the new APIs: [Autonomous mode](../guides/autonomous-mode.md).
+
 Upstream: **[CHANGELOG.md — 0.7.14](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0714--2026-09-19)**. [Release notes](../../../reference/release-notes/v0.7.14.md).
 
 ## From v0.7.12 to v0.7.13

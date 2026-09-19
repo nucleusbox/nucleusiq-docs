@@ -202,6 +202,7 @@ effective = config.get_effective_max_tool_calls()
 ## See also
 
 - [v0.7.14 release notes](../../../reference/release-notes/v0.7.14.md) — harness knobs and `termination_reason`
+- [Autonomous mode](autonomous-mode.md) — harness guide and current examples
 - [Autonomous workflow](../examples/autonomous-workflow.md) — invoice extraction with coverage
 - [Run-local context state](../run-local-context-state.md) — v0.7.8 workspace/evidence/corpus and `AgentResult.metadata`
 - [Context management](../context-management.md) — Full context window management guide

@@ -1,8 +1,8 @@
 # Example: Autonomous Workflow
 
-Autonomous mode decomposes complex tasks, executes subtasks, and verifies output via Critic/Refiner loops.
+Copy-paste recipe for Autonomous mode after the v0.7.14 harness work.
 
-*Updated for v0.7.14: named `termination_reason`, always-on `diagnostics`, enforced `response_format`, and `Task.resources` coverage.*
+**Why the APIs look like this** (Critic parity, coverage, named stops, `result.parsed`): [Autonomous mode guide](../guides/autonomous-mode.md). This page is the runnable example.
 
 ## What the harness now guarantees
 
@@ -214,6 +214,7 @@ Hand-off caps (findings, Critic evidence, Refiner summary) now come from `Budget
 
 ## See also
 
+- [Autonomous mode guide](../guides/autonomous-mode.md) — why each change existed and what improved
 - [Execution modes](../execution-modes.md) — Direct vs Standard vs Autonomous + harness table
 - [Tasks](../core-concepts/tasks.md) — `resources` and rendered `context`
 - [Structured output](../structured-output.md) — `result.parsed` / `result.schema_valid`

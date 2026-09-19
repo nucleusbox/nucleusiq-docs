@@ -69,6 +69,7 @@ task = Task(
 
 ## See also
 
+- [Autonomous mode](../guides/autonomous-mode.md) — why `resources` exists and how coverage works
 - [Autonomous workflow](../examples/autonomous-workflow.md) — invoice extraction with `resources`
 - [Execution modes](../execution-modes.md) — coverage and Critic/Refiner
 - [v0.7.14 release notes](../../../reference/release-notes/v0.7.14.md)

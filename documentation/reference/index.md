@@ -6,7 +6,7 @@ Release and project reference documents.
 
     Named `termination_reason`, always-on run diagnostics, enforced `response_format`, window-derived budgets, Critic/Refiner evidence parity, coverage follow-up, and `WebSearchTool`. Provider patches: **`nucleusiq-ollama` 0.2.2**, **`nucleusiq-anthropic` 0.2.2**.
 
-    [→ Full v0.7.14 release notes](release-notes/v0.7.14.md)
+    [→ Full v0.7.14 release notes](release-notes/v0.7.14.md) · [Autonomous mode guide](../python/nucleusiq/guides/autonomous-mode.md)
 
 ## Release history
 

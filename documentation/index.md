@@ -86,7 +86,7 @@ Choose your path based on where you are today:
     | **`nucleusiq-openai-compatible`** | **`0.1.0`** | Unchanged — still the BYOM adapter |
     | **`nucleusiq-openai`** | **`0.7.1`** | Unchanged |
 
-    [Release notes — v0.7.14](reference/release-notes/v0.7.14.md){ .md-button .md-button--primary } · [Autonomous workflow](python/nucleusiq/examples/autonomous-workflow.md){ .md-button } · [Execution modes](python/nucleusiq/execution-modes.md){ .md-button }
+    [Autonomous mode guide](python/nucleusiq/guides/autonomous-mode.md){ .md-button .md-button--primary } · [Release notes — v0.7.14](reference/release-notes/v0.7.14.md){ .md-button } · [Example](python/nucleusiq/examples/autonomous-workflow.md){ .md-button }
 
     Previous line: [v0.7.13](reference/release-notes/v0.7.13.md) — OpenAI-compatible provider.
 
