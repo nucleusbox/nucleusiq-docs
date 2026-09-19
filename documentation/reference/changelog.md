@@ -6,23 +6,34 @@ All notable changes to NucleusIQ are documented in the [CHANGELOG.md](https://gi
 
 !!! success "Bounded, diagnosable Autonomous runs"
 
-    The harness now stops for a named reason, cannot loop on compaction/recall, enforces `response_format`, and gives the Critic the same evidence the generator saw. See the dedicated [v0.7.14 release notes](release-notes/v0.7.14.md).
+    The harness now stops for a named reason, cannot loop on compaction/recall, enforces `response_format`, and gives the Critic the same evidence the generator saw. The dedicated [v0.7.14 release notes](release-notes/v0.7.14.md) cover every harness change — not just the headline table.
 
 ### Packages
 
 | Package | Version | What's new |
 |---------|---------|-----------|
-| `nucleusiq` | **0.7.14** | `termination_reason`, `RunReport` diagnostics, enforced structured output, `BudgetResolver`, I-10 Critic/Refiner parity, `Task.resources` + coverage, `WebSearchTool` |
+| `nucleusiq` | **0.7.14** | Named `termination_reason`, always-on `RunReport` + analyzer CLI, no-progress / context-tool / write-back loop guards, enforced `response_format` (`result.parsed`), `BudgetResolver` + derived reserve + preflight, wall-clock + opt-in timeouts, `ContextLengthError` recovery, `Task.resources` + 4-gate classifier + COMPLEX shared evidence + coverage follow-up, I-10 Critic/Refiner parity, `WebSearchTool` |
 | `nucleusiq-ollama` | **0.2.2** | Tool-call `arguments` as a mapping on the official `ollama` SDK (second-turn tool loop) |
 | `nucleusiq-anthropic` | **0.2.2** | Nested objects in structured output close `additionalProperties: false` (Claude grammar) |
 
 Unchanged: `nucleusiq-openai` 0.7.1, `nucleusiq-openai-compatible` 0.1.0, `nucleusiq-gemini` 0.3.1, `nucleusiq-groq` 0.1.1, `nucleusiq-mcp` 0.1.1.
 
+### Harness highlights
+
+- **Stop + diagnose** — `result.termination_reason` on every exit; `result.diagnostics.explain()` / `python -m nucleusiq.agents.diagnostics`.
+- **Cannot loop** — no-progress guard, `max_context_tool_calls`, write-back compaction, recall catalog with args, pinned task head, adaptive offload of unseen tool results.
+- **Schema is a contract** — tools-free finalizer, prose synthesis skipped when `response_format` is set, provider parse fallback, `result.parsed` / `schema_valid`.
+- **Window-aware** — `BudgetResolver` (not hardcoded 2000/8000/12000), derived `response_reserve`, preflight downgrade below 16K working tokens, children inherit the parent window.
+- **Coverage** — `Task.resources` rendered and classified (Gate 4); one follow-up on gaps; optional `ABSTAINED` / `coverage_incomplete`.
+- **Honest Critic (I-10)** — FAIL on a partial view is UNCERTAIN; COMPLEX Critic sees the synthesizer's hand-off.
+- **COMPLEX children** — inherit window / remaining time / parent task; layered shared evidence; gather-first opt-in; aux children cannot die in tool-count preflight.
+
 ### Documentation
 
-- **[v0.7.14 release notes](release-notes/v0.7.14.md)**
-- **[Execution modes](../python/nucleusiq/execution-modes.md)** — harness loop
-- **[Autonomous workflow](../python/nucleusiq/examples/autonomous-workflow.md)**
+- **[v0.7.14 release notes](release-notes/v0.7.14.md)** — full harness deep-dive
+- **[Execution modes](../python/nucleusiq/execution-modes.md)** — gearbox + loop
+- **[Autonomous workflow](../python/nucleusiq/examples/autonomous-workflow.md)** — invoice example
+- **[Observability](../python/nucleusiq/observability/index.md)** — `RunReport` / analyzer
 - Monorepo [CHANGELOG.md — 0.7.14](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0714--2026-09-19)
 
 ## v0.7.13 — OpenAI-compatible provider (2026-09-05)

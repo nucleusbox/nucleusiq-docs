@@ -76,7 +76,7 @@ Choose your path based on where you are today:
 
 !!! success "Named stops, enforced schemas, honest Critic, `WebSearchTool`"
 
-    **v0.7.14** hardens the Agent harness so Autonomous (and Standard) runs **terminate for a reason**, cannot loop on compaction or recall, **enforce `response_format`**, and give the Critic the **same evidence the generator saw** (or say the view is incomplete). `Task.resources` is classified and reconciled. Core ships **`WebSearchTool`** (DuckDuckGo by default).
+    **v0.7.14** hardens the Agent harness so Autonomous (and Standard) runs **terminate for a reason**, cannot loop on compaction or recall, **enforce `response_format`**, and give the Critic the **same evidence the generator saw** (or say the view is incomplete). `Task.resources` is classified and reconciled. COMPLEX children inherit the parent window and share evidence. Core ships **`WebSearchTool`** (DuckDuckGo by default). The [release notes](reference/release-notes/v0.7.14.md) walk every harness change.
 
     | Package | Version | Notes |
     |---------|---------|-------|

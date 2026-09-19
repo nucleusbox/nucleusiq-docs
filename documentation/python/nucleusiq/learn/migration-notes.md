@@ -38,11 +38,13 @@ pip install --upgrade nucleusiq-ollama nucleusiq-anthropic
 
 | Area | Change |
 |------|--------|
-| **Stop reason** | Every run sets `result.termination_reason`. |
-| **Diagnostics** | `result.diagnostics` is always on (no task text). Independent of `enable_tracing`. |
-| **Schema** | `response_format` is validated. Read `result.parsed`, not `result` itself. |
-| **Coverage** | Declare `Task.resources`. One follow-up on gaps. Optional abstain via `evidence_gate_enforce=True`. |
-| **Critic** | Partial evidence cannot FAIL an answer on its own (downgraded to UNCERTAIN). |
+| **Stop reason** | Every run sets `result.termination_reason` (`completed`, `tool_budget`, `no_progress`, `deadline`, `schema_invalid`, …). |
+| **Diagnostics** | `result.diagnostics` is always on (no task text). `explain()` / `redacted()` / `python -m nucleusiq.agents.diagnostics`. Independent of `enable_tracing`. |
+| **Schema** | `response_format` is validated. Read `result.parsed`, not `result` itself. Prose synthesis is skipped when a schema is set. |
+| **Coverage** | Declare `Task.resources`. Gate 4 + one follow-up on gaps. Optional abstain via `evidence_gate_enforce=True`. |
+| **COMPLEX children** | Inherit parent window, remaining time, and a layered evidence view. Hidden 15-call plugin is gone. |
+| **Critic (I-10)** | Partial evidence cannot FAIL an answer on its own (downgraded to UNCERTAIN). COMPLEX Critic sees the synthesizer's hand-off. |
+| **Loop guards** | No-progress guard, `max_context_tool_calls`, write-back compaction, recall catalog, pinned task head. |
 | **Timeouts** | `llm_call_timeout` / `step_timeout` are enforced **only when set explicitly**. `max_execution_time` (default 3600 s) is enforced. |
 
 `result.output` / `str(result)` still return the raw text.

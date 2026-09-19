@@ -209,11 +209,35 @@ Use Autonomous for complex, high-stakes tasks where correctness matters more tha
 7. **Structured finalizer** — When `response_format` is set, prose synthesis is skipped; one tools-free schema call runs instead.
 8. **Return** — `result.termination_reason` + `result.diagnostics` are always set. `result.output` / `str(result)` stay the raw text.
 
+### COMPLEX children (v0.7.14)
+
+Children no longer start as a blank Standard agent on an 8192 floor.
+
+- Inherit the parent's `ContextConfig` (or already-resolved window) and remaining wall clock. Set `sub_agent_context` only to override.
+- Inherit `max_tool_calls` and `max_retries`. The hardcoded `ModelCallLimitPlugin(max_calls=15)` is gone. An unset parent gives the child the Standard default **80**, not Autonomous 300.
+- The child `Task` carries parent attachments, context (minus resources), metadata, and its `resources` slice.
+- Reads fall through a layered parent evidence view; local writes merge back after each child.
+- `decomposition_gather_first=True` (opt-in) fetches every resource once before analysis children start (needs `idempotent=True` tools).
+- Gather / coverage-follow-up children get a budget that is never below the tool list they were handed, so they cannot die in tool-count preflight.
+- Failed children keep their error text (`diagnostics.children[].error`).
+
+Inspect the tree on `result.diagnostics.children` and `result.diagnostics.explain()`.
+
+### Stop reasons and the analyzer
+
+Every run sets `result.termination_reason`. Common values: `completed`, `tool_budget`, `context_tool_budget`, `no_progress`, `deadline`, `llm_timeout`, `context_overflow`, `schema_invalid`, `critic_abstain`. Full catalog: [v0.7.14 release notes](../../reference/release-notes/v0.7.14.md#stop-reasons).
+
+```python
+print(result.diagnostics.explain())
+# or offline:
+# python -m nucleusiq.agents.diagnostics report.json
+```
+
 ### Sub-agent telemetry rollup
 
 *New in v0.7.6*
 
-In Autonomous mode, sub-agent LLM calls, tool calls, and context telemetry are merged into the parent agent's `AgentResult`. This gives you a complete view of the entire execution tree in one place.
+In Autonomous mode, sub-agent LLM calls, tool calls, and context telemetry are merged into the parent agent's `AgentResult`. **v0.7.14** also records per-child window, reserve, `max_tool_calls`, resources, and errors on `result.diagnostics.children`.
 
 ## Context management across modes
 

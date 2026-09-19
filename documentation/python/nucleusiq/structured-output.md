@@ -155,7 +155,9 @@ You can also get structured output directly from the LLM without an agent:
 
 All wired providers aim for the same typed **`result.parsed`** at the framework layer when native mode succeeds.
 
-**Anthropic 0.2.2** closes every nested object with `additionalProperties: false` (Claude's grammar). Do not copy that closer onto Gemini — Gemini strips the keyword on purpose. A provider-side parse error (`SchemaParseError` on extra JSON) is retried once without provider parsing so the contract, not the adapter, decides `schema_invalid`.
+**Anthropic 0.2.2** closes every nested object with `additionalProperties: false` (Claude's grammar). Do not copy that closer onto Gemini — Gemini strips the keyword on purpose.
+
+A provider-side parse error (`StructuredOutputError` / extra JSON) is retried once without provider parsing (`structured_parse_fallback`) so the contract, not the adapter, decides `schema_invalid`. Autonomous adds a deterministic `schema` validation layer between L1 and L2 and feeds the validator's exact errors into the retry prompt. Sub-agents never inherit `response_format`.
 
 ## See also
 

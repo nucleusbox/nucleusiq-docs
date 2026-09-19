@@ -23,7 +23,14 @@ NucleusIQ provides built-in observability primitives that let you inspect what h
         print(finding.code, finding.title, finding.fix_now)
     ```
 
-    Share a redacted copy with `result.diagnostics.redacted()`. Offline: `python -m nucleusiq.agents.diagnostics report.json`. Tracing still controls the detailed `llm_calls` / `tool_calls` lists.
+    Share a redacted copy with `result.diagnostics.redacted()`. Offline:
+
+    ```bash
+    python -m nucleusiq.agents.diagnostics report.json
+    python -m nucleusiq.agents.diagnostics report.json --json --redact
+    ```
+
+    Exit status: `2` critical / `1` warning / `0` clean. Findings include `LOOP_NO_PROGRESS`, `LOOP_RECALL_DEADLOCK`, `COVERAGE_GAP`, `CRITIC_PARTIAL_VIEW`, `EVIDENCE_EVICTED_UNSEEN`, `CHILD_WINDOW_MISMATCH`, `SCHEMA_NOT_SATISFIED`, and the rest of the catalog in [v0.7.14 release notes](../../../reference/release-notes/v0.7.14.md#run-report-and-analyzer). Tracing still controls the detailed `llm_calls` / `tool_calls` lists.
 
 ## ObservabilityConfig
 

@@ -109,6 +109,45 @@ asyncio.run(main())
 7. **Structured finalizer** — When `response_format` is set, prose synthesis is skipped; one tools-free schema call runs instead.
 8. **Return** — `termination_reason` + `diagnostics` are always set.
 
+## COMPLEX children
+
+When the classifier splits the job, children used to start as a blank Standard agent on an 8192 floor with a hidden 15-call plugin. In 0.7.14 they:
+
+- inherit the parent's window (or `sub_agent_context`) and remaining wall clock
+- inherit `max_tool_calls` / `max_retries` (unset parent → Standard **80**, not Autonomous 300)
+- receive a `Task` with parent attachments, context, and their `resources` slice
+- read through a layered parent evidence view; local writes merge back
+- keep `error` on the finding if they fail (`diagnostics.children[].error`)
+
+`decomposition_gather_first=True` (opt-in, needs `idempotent=True` tools) fetches every resource once before analysis children start.
+
+## Why the Critic cannot delete a correct answer
+
+Invariant I-10: the verifier sees at least what the generator saw, or knows it is seeing less.
+
+- The Critic receives the synthesis package **and** the raw tool trace (or, on COMPLEX, the exact sub-agent hand-off the synthesizer read).
+- Partial views prepend `## EVIDENCE VISIBILITY`.
+- A FAIL on a partial view is downgraded to UNCERTAIN — it can request another pass but cannot, on its own, force abstention or strip records.
+- The Refiner is told not to remove records the Critic called unsupported unless the tool results contradict them.
+
+Live gpt-oss 120B used to drop six of nine invoices because it only saw three headers in its prompt. That path now returns 9/9.
+
+## Inspect the run
+
+```python
+print(result.termination_reason)
+print(result.diagnostics.explain())
+for child in result.diagnostics.children:
+    print(child)
+if result.diagnostics.coverage:
+    print(result.diagnostics.coverage)
+
+# Offline, no task text:
+# python -m nucleusiq.agents.diagnostics report.json --redact
+```
+
+`result.diagnostics.redacted()` hashes identifiers so a report is safe to paste into an issue.
+
 ## Config knobs that matter
 
 ```python
@@ -116,14 +155,17 @@ from nucleusiq.agents.config import AgentConfig, ExecutionMode
 
 config = AgentConfig(
     execution_mode=ExecutionMode.AUTONOMOUS,
-    enable_decomposition=True,     # False = skip the classifier; still run Critic/Refiner
-    coverage_followup=True,        # one bounded retry on unprocessed Task.resources
-    evidence_gate_enforce=False,   # True = ABSTAINED / coverage_incomplete after a gap
-    max_context_tool_calls=None,   # None = 2 × max_tool_calls (recall / workspace / corpus)
-    max_execution_time=3600,       # wall clock; 0 = unlimited; children inherit remainder
-    llm_call_timeout=90,           # enforced only when you set it explicitly
-    step_timeout=60,               # same — default is documentation only
-    preflight_downgrade=True,      # unfit Autonomous window → STANDARD
+    enable_decomposition=True,              # False = skip classifier; still run Critic/Refiner
+    decomposition_max_owners_per_resource=1,
+    decomposition_gather_first=False,       # opt-in gather child (needs idempotent tools)
+    coverage_followup=True,                 # one bounded retry on unprocessed Task.resources
+    evidence_gate_enforce=False,            # True = ABSTAINED / coverage_incomplete
+    max_context_tool_calls=None,            # None = 2 × max_tool_calls
+    max_execution_time=3600,                # always enforced; 0 = unlimited
+    llm_call_timeout=90,                    # enforced only when set explicitly
+    step_timeout=60,
+    preflight_downgrade=True,               # unfit Autonomous window → STANDARD
+    sub_agent_context=None,                 # None = inherit parent window
 )
 ```
 
