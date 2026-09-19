@@ -24,7 +24,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
 === "OpenAI-compatible (self-hosted / BYOM)"
 
     ```bash
-    pip install "nucleusiq>=0.7.13" nucleusiq-openai-compatible
+    pip install "nucleusiq>=0.7.14" nucleusiq-openai-compatible
     ```
 
     Use this for **vLLM**, **SGLang**, **TGI**, **llama.cpp**, **LM Studio**, **NVIDIA NIM**, Ollama `/v1`, OpenRouter, Together, and **Azure OpenAI v1**. See the [OpenAI-compatible provider guide](guides/openai-compatible-provider.md).
@@ -41,7 +41,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-anthropic
     ```
 
-    Stable — pin if needed: `pip install "nucleusiq>=0.7.12" "nucleusiq-anthropic>=0.2.1,<0.3"`
+    Stable — pin if needed: `pip install "nucleusiq>=0.7.14" "nucleusiq-anthropic>=0.2.2,<0.3"`
 
 === "Groq"
 
@@ -57,7 +57,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-ollama
     ```
 
-    Stable native Ollama API — pin if needed: `pip install "nucleusiq>=0.7.12" "nucleusiq-ollama>=0.2.1,<0.3"`. For Ollama's OpenAI `/v1` shim, use `nucleusiq-openai-compatible` instead.
+    Stable native Ollama API — pin if needed: `pip install "nucleusiq>=0.7.14" "nucleusiq-ollama>=0.2.2,<0.3"`. For Ollama's OpenAI `/v1` shim, use `nucleusiq-openai-compatible` instead.
 
 === "Both (OpenAI + Gemini)"
 
@@ -225,13 +225,13 @@ NucleusIQ is a monorepo with independently installable packages:
 
 | Package | Version | Description | Depends on |
 |---------|---------|-------------|-----------|
-| `nucleusiq` | **0.7.13** | Core framework; declared `BaseLLM.PROVIDER_NAME`; optional **`nucleusiq[http]`**, **`nucleusiq[mcp]`** | — |
+| `nucleusiq` | **0.7.14** | Core framework; Autonomous harness hardening; `WebSearchTool`; optional **`nucleusiq[http]`**, **`nucleusiq[mcp]`** | — |
 | `nucleusiq-openai-compatible` | **0.1.0** | Self-hosted / BYOM Chat Completions (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI v1, …) | `nucleusiq>=0.7.13` |
 | `nucleusiq-openai` | **0.7.1** | OpenAI cloud (Chat Completions + Responses API) | `nucleusiq>=0.7.12` |
 | `nucleusiq-gemini` | **0.3.1** | Google Gemini provider | `nucleusiq>=0.7.12` |
-| `nucleusiq-anthropic` | **0.2.1** | Claude Messages API (`anthropic` SDK) | `nucleusiq>=0.7.12`, `anthropic>=0.40,<1` |
+| `nucleusiq-anthropic` | **0.2.2** | Claude Messages API (`anthropic` SDK); nested structured-output fix | `nucleusiq>=0.7.12`, `anthropic>=0.40,<1` |
 | `nucleusiq-groq` | **0.1.1** | Groq Chat Completions (`groq` SDK) | `nucleusiq>=0.7.12`, `groq>=1.2,<2` |
-| `nucleusiq-ollama` | **0.2.1** | Ollama native `/api/chat` (`ollama` SDK) | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
+| `nucleusiq-ollama` | **0.2.2** | Ollama native `/api/chat` (`ollama` SDK); multi-turn tool-args fix | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
 | `nucleusiq-mcp` | **0.1.1** | Universal Model Context Protocol adapter (official `mcp` SDK); stdio + Streamable HTTP + SSE; OAuth/Bearer/Env auth | `nucleusiq>=0.7.12`, `mcp>=1.28.1,<2` |
 
 Install the core first, then add providers as needed.

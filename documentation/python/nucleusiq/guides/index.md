@@ -17,9 +17,9 @@ Implementation-focused guides for common production patterns.
 | [OpenAI](openai-provider.md) | `nucleusiq-openai` | **0.7.1** | 🟢 Stable — Chat Completions, Responses API, native tools, usage-accounting fix |
 | [OpenAI-compatible](openai-compatible-provider.md) | `nucleusiq-openai-compatible` | **0.1.0** | 🟢 **New, Stable** — vLLM / SGLang / llama.cpp / LM Studio / Azure OpenAI **v1** / any Chat Completions server. Requires **`nucleusiq>=0.7.13`** |
 | [Gemini](gemini-provider.md) | `nucleusiq-gemini` | **0.3.1** | 🟢 Stable — google_search / code_execution server-tool observability, thinking, multimodal |
-| [Anthropic](anthropic-provider.md) | `nucleusiq-anthropic` | **0.2.1** | 🟢 Stable — **Phase B feature-complete** (native tools, prompt caching, extended thinking) |
+| [Anthropic](anthropic-provider.md) | `nucleusiq-anthropic` | **0.2.2** | 🟢 Stable — **Phase B** + nested structured-output fix (`additionalProperties: false` on every object) |
 | [Groq](groq-provider.md) | `nucleusiq-groq` | **0.1.1** | 🟢 Stable — Chat Completions, local tools, streaming, server-tool emission stub |
-| [Ollama](ollama-provider.md) | `nucleusiq-ollama` | **0.2.1** | 🟢 Stable — native `/api/chat`, streaming, tools, structured output, **vision** |
+| [Ollama](ollama-provider.md) | `nucleusiq-ollama` | **0.2.2** | 🟢 Stable — native `/api/chat` + multi-turn tool `arguments` as a mapping |
 
 `nucleusiq-openai-compatible` requires `nucleusiq>=0.7.13`. Every other first-party provider floors on `nucleusiq>=0.7.12`.
 

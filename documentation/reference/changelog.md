@@ -2,6 +2,29 @@
 
 All notable changes to NucleusIQ are documented in the [CHANGELOG.md](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md) in the repository root.
 
+## v0.7.14 — Autonomous harness hardening (2026-09-19)
+
+!!! success "Bounded, diagnosable Autonomous runs"
+
+    The harness now stops for a named reason, cannot loop on compaction/recall, enforces `response_format`, and gives the Critic the same evidence the generator saw. See the dedicated [v0.7.14 release notes](release-notes/v0.7.14.md).
+
+### Packages
+
+| Package | Version | What's new |
+|---------|---------|-----------|
+| `nucleusiq` | **0.7.14** | `termination_reason`, `RunReport` diagnostics, enforced structured output, `BudgetResolver`, I-10 Critic/Refiner parity, `Task.resources` + coverage, `WebSearchTool` |
+| `nucleusiq-ollama` | **0.2.2** | Tool-call `arguments` as a mapping on the official `ollama` SDK (second-turn tool loop) |
+| `nucleusiq-anthropic` | **0.2.2** | Nested objects in structured output close `additionalProperties: false` (Claude grammar) |
+
+Unchanged: `nucleusiq-openai` 0.7.1, `nucleusiq-openai-compatible` 0.1.0, `nucleusiq-gemini` 0.3.1, `nucleusiq-groq` 0.1.1, `nucleusiq-mcp` 0.1.1.
+
+### Documentation
+
+- **[v0.7.14 release notes](release-notes/v0.7.14.md)**
+- **[Execution modes](../python/nucleusiq/execution-modes.md)** — harness loop
+- **[Autonomous workflow](../python/nucleusiq/examples/autonomous-workflow.md)**
+- Monorepo [CHANGELOG.md — 0.7.14](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0714--2026-09-19)
+
 ## v0.7.13 — OpenAI-compatible provider (2026-09-05)
 
 !!! success "Self-hosted and bring-your-own-model"

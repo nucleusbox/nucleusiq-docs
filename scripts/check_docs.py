@@ -162,6 +162,16 @@ def check_api_drift_patterns() -> list[str]:
                 "For TOKEN events, use event.token (event.content is for COMPLETE).",
             ),
         ],
+        Path("documentation/python/nucleusiq/structured-output.md"): [
+            (
+                r"# result is a Summary instance",
+                "execute() returns AgentResult; use result.parsed for the schema instance.",
+            ),
+            (
+                r"print\(result\.title",
+                "Use result.parsed.title — result is AgentResult, not the schema.",
+            ),
+        ],
     }
 
     for rel_file, patterns in checks.items():

@@ -2,9 +2,11 @@
 
 Run **[Ollama](https://ollama.com/)** models (local daemon or a reachable HTTP API) through NucleusIQ using the official **`ollama`** Python SDK — **no LangChain**.
 
-!!! success "🟢 Stable — `nucleusiq-ollama` 0.2.1"
+!!! success "🟢 Stable — `nucleusiq-ollama` 0.2.2"
 
-    **`nucleusiq-ollama` 0.2.1** ships as **`Development Status :: 5 - Production/Stable`**. Requires **`nucleusiq>=0.7.12`**. **98 unit tests, 99.85% coverage**. Declares `PROVIDER_NAME = "ollama"`.
+    **`nucleusiq-ollama` 0.2.2** ships as **`Development Status :: 5 - Production/Stable`**. Requires **`nucleusiq>=0.7.12`**. Declares `PROVIDER_NAME = "ollama"`.
+
+    **0.2.2** sends multi-turn `tool_calls[].function.arguments` as a **mapping**. The official `ollama` SDK rejects a JSON string on the second tool-loop call. OpenAI / Groq / openai-compatible still expect a **string** — do not copy this fix onto them.
 
     Talking to Ollama through its **OpenAI `/v1` shim**? Use [`nucleusiq-openai-compatible`](openai-compatible-provider.md) with `engine="ollama"`. That shim accepts `json_schema` and ignores it — this package uses the native `format` field instead.
 
@@ -35,7 +37,7 @@ pip install nucleusiq nucleusiq-ollama
 Pin the stable line for reproducible builds:
 
 ```bash
-pip install "nucleusiq>=0.7.12" "nucleusiq-ollama>=0.2.1,<0.3"
+pip install "nucleusiq>=0.7.14" "nucleusiq-ollama>=0.2.2,<0.3"
 ```
 
 Dependency: **`ollama>=0.5.0,<1.0`**.

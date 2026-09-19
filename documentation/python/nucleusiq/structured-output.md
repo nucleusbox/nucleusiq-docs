@@ -4,6 +4,17 @@ Parse agent responses into typed schemas using Pydantic, dataclass, or TypedDict
 
 **`OutputMode.AUTO` always resolves to NATIVE** — "hand the schema to the adapter". The adapter decides whether the server can enforce JSON schema. Combining **`response_format`** with **tools** drops native structured output with a **warning** on several backends — test tool-free paths first. Guides: [OpenAI-compatible provider](guides/openai-compatible-provider.md), [Anthropic provider](guides/anthropic-provider.md), [Groq provider](guides/groq-provider.md), [Ollama provider](guides/ollama-provider.md).
 
+!!! important "`execute()` returns `AgentResult`, not the schema"
+
+    `Agent(response_format=Summary)` does **not** make `execute()` return a `Summary`. The return type is always `AgentResult`.
+
+    - `result.output` / `str(result)` — raw text (unchanged)
+    - `result.parsed` — the validated schema instance (`Summary(...)`) or `None`
+    - `result.schema_valid` — `True` / `False` when a schema was set, else `None`
+    - `result.structured` — `{"schema", "mode", "valid", "finalizer_runs", "errors"}`
+
+    Since **v0.7.14** the harness *enforces* the schema: prose or partial JSON triggers one tools-free finalizer. A final answer that still fails the schema keeps `status=SUCCESS` (you decide) but sets `termination_reason="schema_invalid"`. The prose synthesis pass is skipped when `response_format` is set so it cannot overwrite JSON with markdown.
+
 ## Pydantic model (recommended)
 
 ```python
@@ -26,8 +37,10 @@ agent = Agent(
     config=AgentConfig(execution_mode=ExecutionMode.STANDARD),
 )
 result = await agent.execute({"id": "structured-output-1", "objective": "Summarize the key points of quantum computing"})
-# result is a Summary instance
-print(result.title, result.bullets)
+print(result.schema_valid)          # True
+print(result.parsed.title, result.parsed.bullets)
+print(result.output)                # raw JSON text
+print(result.termination_reason)    # completed | schema_invalid | …
 ```
 
 ## Dataclass
@@ -53,6 +66,7 @@ agent = Agent(
     config=AgentConfig(execution_mode=ExecutionMode.STANDARD),
 )
 result = await agent.execute({"id": "structured-output-2", "objective": "Extract contact info from: John Doe, john@example.com, CTO"})
+print(result.parsed.name, result.parsed.email)
 ```
 
 ## Direct LLM call with structured output
@@ -139,10 +153,13 @@ You can also get structured output directly from the LLM without an agent:
 - **Groq** — Chat Completions **`json_schema`** when the checkpoint supports it. Same tools + structured-output interaction caveats as other backends — see [Groq provider](guides/groq-provider.md).
 - **Ollama** — Native **`format`** when the server/model supports it (**`nucleusiq-ollama`**). For the `/v1` shim, use **`nucleusiq-openai-compatible`** instead. See [Ollama provider](guides/ollama-provider.md).
 
-All wired providers aim for the same typed **`Agent`** result at the framework layer when native mode succeeds.
+All wired providers aim for the same typed **`result.parsed`** at the framework layer when native mode succeeds.
+
+**Anthropic 0.2.2** closes every nested object with `additionalProperties: false` (Claude's grammar). Do not copy that closer onto Gemini — Gemini strips the keyword on purpose. A provider-side parse error (`SchemaParseError` on extra JSON) is retried once without provider parsing so the contract, not the adapter, decides `schema_invalid`.
 
 ## See also
 
+- [v0.7.14 release notes](../../reference/release-notes/v0.7.14.md) — enforced schema + `result.parsed`
 - [Agents](agents.md) — Agent configuration
 - [OpenAI-compatible provider](guides/openai-compatible-provider.md) — Engine presets and degradation policies
 - [Anthropic provider](guides/anthropic-provider.md) — Claude Messages API structured outputs

@@ -104,7 +104,7 @@ Model ids are **whatever the server advertises** (`--served-model-name`, LM Stud
 
 Model IDs are **org-specific** — use [**Models API**](https://platform.claude.com/docs/en/api/models/list) or the monorepo helper **`09_anthropic_list_models.py`**. Examples often default to **`claude-3-5-sonnet-20241022`**.
 
-**`nucleusiq-anthropic` 0.2.1** requires **`nucleusiq>=0.7.12`** and the official **`anthropic`** SDK (`>=0.40,<1`). See [Anthropic provider guide](guides/anthropic-provider.md).
+**`nucleusiq-anthropic` 0.2.2** requires **`nucleusiq>=0.7.12`** and the official **`anthropic`** SDK (`>=0.40,<1`). Nested structured-output objects now close with `additionalProperties: false`. See [Anthropic provider guide](guides/anthropic-provider.md).
 
 ### Groq
 
@@ -126,7 +126,7 @@ Model ids are **whatever your Ollama server exposes** (`ollama list`). Typical l
 | `llama3.2` | General chat + tools (examples default) |
 | `mistral`, `qwen2.5`, … | Swap names per your catalog |
 
-**`nucleusiq-ollama` 0.2.1** requires **`nucleusiq>=0.7.12`** and uses the official **`ollama`** SDK (`>=0.5,<1`). See [Ollama provider guide](guides/ollama-provider.md). For an OpenAI `/v1` shim (including Ollama's), use [OpenAI-compatible](guides/openai-compatible-provider.md) and declare `context_window` yourself.
+**`nucleusiq-ollama` 0.2.2** requires **`nucleusiq>=0.7.12`** and uses the official **`ollama`** SDK (`>=0.5,<1`). Multi-turn tool `arguments` are sent as a mapping. See [Ollama provider guide](guides/ollama-provider.md). For an OpenAI `/v1` shim (including Ollama's), use [OpenAI-compatible](guides/openai-compatible-provider.md) and declare `context_window` yourself.
 
 ## Parameter control
 

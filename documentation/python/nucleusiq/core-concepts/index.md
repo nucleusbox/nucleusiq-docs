@@ -3,9 +3,9 @@
 Core mental model and architecture for NucleusIQ.
 
 - [Agents](../agents.md)
-- [Tasks](tasks.md)
+- [Tasks](tasks.md) — `Task.resources` + rendered `context` (v0.7.14)
 - [Production architecture](production-architecture.md)
-- [Execution modes](../execution-modes.md)
+- [Execution modes](../execution-modes.md) — Gearbox + v0.7.14 harness guarantees
 - [LLM and providers](llm.md)
 - [Models](../models.md)
 - [Providers](../providers.md)
@@ -16,7 +16,7 @@ Core mental model and architecture for NucleusIQ.
 - [Runtime components](runtime-components.md)
 - [Memory](../memory.md)
 - [Streaming](../streaming.md)
-- [Structured output](../structured-output.md)
+- [Structured output](../structured-output.md) — `result.parsed` / `result.schema_valid` (never treat `AgentResult` as the schema)
 - [Attachments](../attachments.md)
 - [Plugins overview](../plugins/overview.md)
 - [Error handling](error-handling.md)

@@ -12,6 +12,19 @@ NucleusIQ provides built-in observability primitives that let you inspect what h
 
     All additive — no breaking changes. See [Native-tool observability (v0.7.12)](#native-tool-observability-v0712) below.
 
+!!! success "New in v0.7.14 — always-on run diagnostics"
+
+    Every `execute()` now sets **`result.termination_reason`** and **`result.diagnostics`** (`RunReport`). The report has counters, decisions, children, coverage, and analyzer findings — **no task text or payloads**. It is populated even when `enable_tracing` is off.
+
+    ```python
+    print(result.termination_reason)
+    print(result.diagnostics.explain())
+    for finding in result.diagnostics.findings:
+        print(finding.code, finding.title, finding.fix_now)
+    ```
+
+    Share a redacted copy with `result.diagnostics.redacted()`. Offline: `python -m nucleusiq.agents.diagnostics report.json`. Tracing still controls the detailed `llm_calls` / `tool_calls` lists.
+
 ## ObservabilityConfig
 
 *New in v0.7.6*

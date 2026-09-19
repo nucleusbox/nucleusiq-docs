@@ -134,13 +134,13 @@ An agent is a managed runtime with memory, tools, policy, streaming, structure, 
 ## Agent lifecycle
 
 1. **Create** — Instantiate with an LLM, config, tools, plugins, and memory.
-2. **Execute** — `result = await agent.execute({"id": "t1", "objective": "What is 2+2?"})` or pass a `Task` object. Returns an `AgentResult` model; access the response via `result.output`.
+2. **Execute** — `result = await agent.execute({"id": "t1", "objective": "What is 2+2?"})` or pass a `Task` object. Returns an `AgentResult` model; access the response via `result.output`. With `response_format`, the typed instance is `result.parsed`.
 3. **Stream** — `async for event in agent.execute_stream({"id": "t2", "objective": "Write a poem"}):` for real-time output.
 4. **Inspect** — `agent.last_usage` for token counts, then `CostTracker` for cost estimation.
 
 ## AgentResult
 
-`execute()` returns an `AgentResult` — a structured response contract that provides the LLM output, execution metadata, and optional tracing data. Since **v0.7.8**, **`result.metadata`** may also carry summaries of **run-local** context state (workspace, evidence dossier, lexical corpus stats, phase control, activation counters, synthesis-package metadata); see [Run-local context state](run-local-context-state.md).
+`execute()` returns an `AgentResult` — a structured response contract that provides the LLM output, execution metadata, and optional tracing data. Since **v0.7.14**, every run also sets **`termination_reason`** and **`diagnostics`** (a `RunReport` with no task text). Since **v0.7.8**, **`result.metadata`** may also carry summaries of **run-local** context state (workspace, evidence dossier, lexical corpus stats, phase control, activation counters, synthesis-package metadata); see [Run-local context state](run-local-context-state.md).
 
 ```python
 result = await agent.execute(task)
@@ -150,9 +150,21 @@ print(result.output)       # The LLM's response text
 print(str(result))         # Same — str() returns output
 
 # Status
-print(result.status)       # ResultStatus.SUCCESS, ERROR, or HALTED
+print(result.status)       # ResultStatus.SUCCESS, ERROR, HALTED, or ABSTAINED
 print(result.is_error)     # True if execution failed
 print(result.error)        # Error message if failed
+
+# Why the run stopped (v0.7.14) — always set
+print(result.termination_reason)   # completed | tool_budget | no_progress | deadline | …
+
+# Structured output (v0.7.14) — only when Agent(response_format=...) is set
+print(result.schema_valid)         # True / False / None
+print(result.parsed)               # validated schema instance or None
+
+# Always-on run report (v0.7.14) — independent of enable_tracing
+print(result.diagnostics.explain())
+for finding in result.diagnostics.findings:
+    print(finding.code, finding.title)
 
 # Identity
 print(result.agent_name)   # Agent name
@@ -171,10 +183,12 @@ if result.context_telemetry:
 
 # Run-local state summaries (v0.7.8) — workspace/evidence/corpus/phase/activation/synthesis package
 if result.metadata:
-    for key in ("workspace", "evidence", "document_search", "phase_control", "context_activation", "synthesis_package"):
+    for key in ("workspace", "evidence", "document_search", "phase_control", "context_activation", "synthesis_package", "coverage"):
         if key in result.metadata:
             print(key, result.metadata[key])
 ```
+
+Offline analysis of a saved report: `python -m nucleusiq.agents.diagnostics report.json`.
 
 ## End-to-end example
 

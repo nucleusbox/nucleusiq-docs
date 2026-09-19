@@ -43,9 +43,35 @@ The decorator auto-generates a JSON schema spec from type hints and docstring. B
 
 See the full [`@tool` decorator guide](tools/tool-decorator.md) for all forms, type mapping, Pydantic validation, and docstring parsing.
 
+## Web search {#web-search}
+
+*New in v0.7.14.* `WebSearchTool` is a first-class core tool. Default backend is **DuckDuckGo** (no API key; `ddgs` is a core dependency). Results are title / URL / snippet only — no page fetch. Public `http(s)` URLs only (blocks `javascript:`, `file:`, localhost, private IPs).
+
+```python
+from nucleusiq.tools import WebSearchTool
+# also: from nucleusiq.tools.builtin import WebSearchTool
+
+# Free, no key
+tools = [WebSearchTool()]
+
+# Docs-only allowlist (hostname suffix match)
+tools = [WebSearchTool(allowed_domains=["docs.python.org", "peps.python.org"])]
+
+# Paid / official engines
+# WebSearchTool(provider="google", api_key="...", search_engine_id="...")
+# WebSearchTool(provider="brave", api_key="...")
+# WebSearchTool(provider="tavily", api_key="...")
+# WebSearchTool(provider="serper", api_key="...")
+# WebSearchTool(provider="bing")  # free Bing index via ddgs; Microsoft retired the official API
+```
+
+The model calls `web_search` with `query` (and optional `max_results`). Constructor-only `allowed_domains` / `blocked_domains` filter hostnames. Custom adapters register with `WebSearchBackendFactory.register`.
+
+This is a **local** tool (`executed_by="local"`). Provider-hosted search (OpenAI `OpenAITool.web_search()`, Anthropic `AnthropicTool.web_search()`, Gemini `GeminiTool.google_search()`) is separate — see [Native server tools](guides/native-server-tools.md).
+
 ## Built-in file tools
 
-NucleusIQ includes 5 file tools, sandboxed to a `workspace_root` directory:
+NucleusIQ includes 5 file tools, sandboxed to a `workspace_root` directory, plus `WebSearchTool`:
 
 | Tool | Description |
 |------|-------------|
@@ -62,6 +88,7 @@ from nucleusiq.tools.builtin import (
     FileReadTool,
     FileSearchTool,
     FileWriteTool,
+    WebSearchTool,
 )
 
 tools = [
@@ -70,6 +97,7 @@ tools = [
     FileSearchTool(workspace_root="./data", include_extensions=[".py", ".md"]),
     DirectoryListTool(workspace_root="./data", max_entries=200),
     FileExtractTool(workspace_root="./data"),
+    WebSearchTool(),
 ]
 from nucleusiq.agents import Agent
 from nucleusiq.agents.config import AgentConfig, ExecutionMode
@@ -232,7 +260,7 @@ agent = Agent(
 ## See also
 
 - [`@tool` decorator guide](tools/tool-decorator.md) — Full decorator documentation
-- [Built-in tools](tools/built-in.md) — File tool details
+- [Built-in tools](tools/built-in.md) — File tools + `WebSearchTool`
 - [File handling guide](guides/file-handling.md) — Attachment vs Tool vs Both
 - [MCP integration guide](guides/mcp-integration.md) — Universal Model Context Protocol adapter (**beta**)
 - [MCP quickstart](examples/mcp-quickstart.md) — Copy-paste MCP patterns across providers

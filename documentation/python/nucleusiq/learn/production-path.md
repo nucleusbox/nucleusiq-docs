@@ -52,9 +52,15 @@ agent = Agent(
 ## 4. Add observability
 
 ```python
+result = await agent.execute(task)
+
 # After execution
 usage = agent.last_usage
 print(usage.display())  # Human-readable token summary
+
+# Always-on harness report (v0.7.14) — no enable_tracing required
+print(result.termination_reason)
+print(result.diagnostics.explain())
 
 # Cost estimation
 from nucleusiq.agents.usage import CostTracker
@@ -65,6 +71,8 @@ print(f"Cost: ${cost.total_cost:.6f}")
 # Log for dashboards
 log_payload = usage.summary()  # dict for JSON serialization
 ```
+
+`llm_call_timeout` is enforced **only when you set it explicitly**. The production snippet above that passes `llm_call_timeout=90` does start a 90 s timer. `max_execution_time` (default 3600 s) is always enforced.
 
 ## 5. Handle errors
 
@@ -91,6 +99,8 @@ Only use Autonomous mode when you need:
 - Targeted correction (Refiner)
 - Validation pipeline
 
+When the job is about a known set of documents, declare `Task.resources` and read `result.diagnostics.coverage`. A residual gap can abstain with `evidence_gate_enforce=True`. See [Autonomous workflow](../examples/autonomous-workflow.md).
+
 ## 7. Plan for provider portability
 
 Write agent code against the framework interface, not provider-specific APIs. This lets you:
@@ -105,5 +115,6 @@ Write agent code against the framework interface, not provider-specific APIs. Th
 - [ ] Model call limit plugin preventing runaway loops
 - [ ] Memory strategy selected
 - [ ] Usage tracking and cost monitoring in place
+- [ ] `termination_reason` / `diagnostics.explain()` logged per run (v0.7.14)
 - [ ] Error handling for rate limits, auth failures, and server errors
 - [ ] PII guard if handling sensitive data

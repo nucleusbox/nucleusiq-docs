@@ -15,9 +15,9 @@ NucleusIQ uses provider packages so your agent code stays stable while model bac
 | `nucleusiq-openai` | LLM provider | 🟢 **Stable** — Chat Completions + Responses API | `pip install nucleusiq-openai` |
 | `nucleusiq-openai-compatible` | Inference provider | 🟢 **Stable** — any Chat Completions server (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI **v1**, …); **`nucleusiq>=0.7.13`** | `pip install nucleusiq-openai-compatible` |
 | `nucleusiq-gemini` | LLM provider | 🟢 **Stable** — Google GenAI SDK (GA) | `pip install nucleusiq-gemini` |
-| `nucleusiq-anthropic` | LLM provider | 🟢 **Stable** — Claude Messages API (`anthropic` SDK); **`nucleusiq>=0.7.12`** | `pip install nucleusiq-anthropic` |
+| `nucleusiq-anthropic` | LLM provider | 🟢 **Stable 0.2.2** — Claude Messages API (`anthropic` SDK); nested structured-output fix; **`nucleusiq>=0.7.12`** | `pip install nucleusiq-anthropic` |
 | `nucleusiq-groq` | Inference provider | 🟢 **Stable** — Groq Chat Completions (`groq` SDK); **`nucleusiq>=0.7.12`** | `pip install nucleusiq-groq` |
-| `nucleusiq-ollama` | Inference provider | 🟢 **Stable** — Ollama **native `/api/chat`** (`ollama` SDK); **`nucleusiq>=0.7.12`** | `pip install nucleusiq-ollama` |
+| `nucleusiq-ollama` | Inference provider | 🟢 **Stable 0.2.2** — Ollama **native `/api/chat`** (`ollama` SDK); multi-turn tool-args mapping; **`nucleusiq>=0.7.12`** | `pip install nucleusiq-ollama` |
 
 ## Tool adapters
 
@@ -197,6 +197,8 @@ Each provider can expose server-side tools:
 | OpenAI-compatible | Framework `@tool` over Chat Completions `tools` — no hosted-tool factory ([OpenAI-compatible provider](guides/openai-compatible-provider.md)) |
 
 Native tools are accessed via provider-specific factories (`OpenAITool`, `GeminiTool`) and can be mixed with framework-level tools in the same agent.
+
+**Cross-provider local search (v0.7.14):** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. This is a local tool, not a hosted provider factory. See [Web search](tools.md#web-search).
 
 ### Cross-provider tools via `nucleusiq-mcp`
 

@@ -1,6 +1,8 @@
 # Execution modes
 
-NucleusIQ uses the **Gearbox Strategy** — three execution modes that scale from simple chat to autonomous reasoning. All modes work identically with any LLM provider (OpenAI, Gemini).
+NucleusIQ uses the **Gearbox Strategy** — three execution modes that scale from simple chat to autonomous reasoning. All modes work identically with any LLM provider (OpenAI, Gemini, Anthropic, Groq, Ollama, OpenAI-compatible).
+
+**v0.7.14** hardens the shared Standard / Autonomous tool loop so a run **always stops for a named reason**, cannot loop on compaction or recall, **enforces `response_format`**, and gives the Critic the same evidence the generator saw (or an honest "this view is incomplete" notice).
 
 ## Comparison
 
@@ -19,7 +21,28 @@ NucleusIQ uses the **Gearbox Strategy** — three execution modes that scale fro
 | Refiner (correction) | No | No | **Yes** |
 | Validation pipeline | No | No | **Yes** |
 
-Default **tool-call budgets** (and the maximum number of **user-registered** tools on the agent, excluding framework recall tools) are **25 / 80 / 300** for Direct / Standard / Autonomous. Override any time with `AgentConfig(max_tool_calls=N)` or read the resolved value via `config.get_effective_max_tool_calls()`.
+Default **tool-call budgets** (and the maximum number of **user-registered** tools on the agent, excluding framework recall tools) are **25 / 80 / 300** for Direct / Standard / Autonomous. Override any time with `AgentConfig(max_tool_calls=N)` or read the resolved value via `config.get_effective_max_tool_calls()`. Context-management tools (`recall_*`, workspace, evidence, corpus) have a **separate** cap: `max_context_tool_calls` (default `2 × max_tool_calls`).
+
+## Harness guarantees (v0.7.14)
+
+Standard and Autonomous share one tool loop. These guarantees apply to both unless noted.
+
+| Guarantee | What you see |
+|-----------|----------------|
+| **Named stop** | `result.termination_reason` — `completed`, `tool_budget`, `no_progress`, `deadline`, `schema_invalid`, `critic_abstain`, `context_overflow`, … |
+| **Always-on report** | `result.diagnostics` (`RunReport`) — counters, decisions, children, coverage, findings. No task text. Independent of `enable_tracing`. |
+| **No infinite loop** | Identical tool rounds trip a no-progress guard. Context tools have their own cap. Compaction writes the reduced transcript back. |
+| **Enforced schema** | `Agent(response_format=Schema)` is parsed and validated. Prose triggers one tools-free finalizer. Use `result.parsed` / `result.schema_valid`. |
+| **Window-derived budgets** | Hand-off caps (findings, Critic evidence, Refiner summary) come from `BudgetResolver`, not hardcoded `2000` / `8000` / `12000`. |
+| **Verifier parity (I-10)** | Autonomous only. The Critic sees the generator's inputs, or an honest incomplete-view notice. A FAIL on a partial view is downgraded to UNCERTAIN. |
+| **Coverage** | Autonomous. `Task.resources` is rendered, classified, and reconciled. One bounded follow-up on gaps. Optional abstain via `evidence_gate_enforce=True`. |
+
+```python
+print(result.termination_reason)
+print(result.diagnostics.explain())
+```
+
+`llm_call_timeout` / `step_timeout` are enforced **only when you set them explicitly**. `max_execution_time` (default 3600 s) is always enforced.
 
 ## Direct
 
@@ -163,6 +186,8 @@ async def main():
         "objective": "Assess market, supply chain, and regulatory risks for Q4.",
     })
     print(result.output)
+    print(result.termination_reason)
+    print(result.diagnostics.explain())
 
     # Autonomous detail (when tracing is enabled)
     if result.autonomous:
@@ -171,16 +196,18 @@ async def main():
 asyncio.run(main())
 ```
 
-Use Autonomous for complex, high-stakes tasks where correctness matters more than speed.
+Use Autonomous for complex, high-stakes tasks where correctness matters more than speed. Declare `Task.resources` when the job is about a known set of documents — the Decomposer, coverage follow-up, and Critic all use that list. Full copy-paste: [Autonomous workflow](examples/autonomous-workflow.md).
 
 ### What happens under the hood
 
-1. **Decomposition** — The agent breaks the task into subtasks
-2. **Execution** — Each subtask runs in its own Standard-mode loop with tools
-3. **Critic** — An independent verification pass checks if the output is correct
-4. **Refiner** — If the Critic finds gaps, the Refiner corrects them
-5. **Synthesis** — A final LLM call (without tools) produces the complete deliverable (v0.7.6)
-6. **Return** — The verified, complete result is returned
+1. **Preflight** — Working tokens = window − reserve − system − tool schemas. Unfit Autonomous windows downgrade to Standard (`preflight_downgrade=True`).
+2. **Decomposition** — The classifier decides SIMPLE vs COMPLEX. `enable_decomposition=False` skips that call and still runs Critic/Refiner. `Task.resources` grounds Gate 4 (same sources / one record → SIMPLE).
+3. **Execution** — SIMPLE runs one tool loop. COMPLEX children inherit the parent's window and remaining wall clock, share a layered evidence view, and merge findings back.
+4. **Coverage** — Unprocessed `Task.resources` get exactly one bounded follow-up (default on).
+5. **Critic** — Independent verification. Partial evidence cannot FAIL an answer on its own (downgraded to UNCERTAIN).
+6. **Refiner** — Corrects gaps. Told not to drop records the Critic called unsupported unless the tool results contradict them.
+7. **Structured finalizer** — When `response_format` is set, prose synthesis is skipped; one tools-free schema call runs instead.
+8. **Return** — `result.termination_reason` + `result.diagnostics` are always set. `result.output` / `str(result)` stay the raw text.
 
 ### Sub-agent telemetry rollup
 
@@ -226,4 +253,5 @@ See [Context management](context-management.md) for details.
 - [Context management](context-management.md) — Context window management
 - [Tools](tools.md) — Built-in tools, `@tool` decorator, and provider native tools
 - [Strategy guide](guides/strategy.md) — Detailed mode selection guidance
-- [Examples: Autonomous workflow](examples/autonomous-workflow.md) — Complete autonomous example
+- [Examples: Autonomous workflow](examples/autonomous-workflow.md) — Invoice extraction with `Task.resources`, schema, and diagnostics
+- [v0.7.14 release notes](../../reference/release-notes/v0.7.14.md) — What strengthened the harness

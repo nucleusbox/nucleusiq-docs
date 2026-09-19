@@ -4,20 +4,50 @@
 
 | Package | Version | Requires |
 |---------|---------|----------|
-| `nucleusiq` | **0.7.13** | — |
+| `nucleusiq` | **0.7.14** | — |
 | `nucleusiq-openai-compatible` | **0.1.0** | `nucleusiq>=0.7.13` |
 | `nucleusiq-openai` | **0.7.1** | `nucleusiq>=0.7.12` |
 | `nucleusiq-gemini` | **0.3.1** | `nucleusiq>=0.7.12` |
-| `nucleusiq-anthropic` | **0.2.1** | `nucleusiq>=0.7.12`, `anthropic>=0.40,<1` |
+| `nucleusiq-anthropic` | **0.2.2** | `nucleusiq>=0.7.12`, `anthropic>=0.40,<1` |
 | `nucleusiq-groq` | **0.1.1** | `nucleusiq>=0.7.12`, `groq>=1.2,<2` |
-| `nucleusiq-ollama` | **0.2.1** | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
+| `nucleusiq-ollama` | **0.2.2** | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
 | `nucleusiq-mcp` | **0.1.1** | `nucleusiq>=0.7.12`, `mcp>=1.28.1,<2` |
 
 ```bash
-pip install --upgrade "nucleusiq>=0.7.13"
+pip install --upgrade "nucleusiq>=0.7.14"
 pip install --upgrade nucleusiq-openai nucleusiq-gemini nucleusiq-anthropic nucleusiq-groq nucleusiq-ollama nucleusiq-mcp
 pip install nucleusiq-openai-compatible   # only if you need self-hosted / BYOM
 ```
+
+## From v0.7.13 to v0.7.14
+
+v0.7.14 is **backward compatible** for existing `Agent` code. New fields on `AgentResult` and `Task` are additive. Upgrade core for the hardened Autonomous / Standard harness; upgrade **`nucleusiq-ollama`** / **`nucleusiq-anthropic`** only if you use those providers.
+
+### Packages
+
+- **`nucleusiq` 0.7.14** — named `termination_reason`, always-on `diagnostics` (`RunReport`), enforced `response_format` (`result.parsed` / `result.schema_valid`), window-derived hand-off budgets, Critic/Refiner evidence parity, `Task.resources` + coverage follow-up, `WebSearchTool`.
+- **`nucleusiq-ollama` 0.2.2** — multi-turn tool `arguments` as a mapping (official SDK).
+- **`nucleusiq-anthropic` 0.2.2** — nested structured-output objects set `additionalProperties: false`.
+
+```bash
+pip install --upgrade "nucleusiq>=0.7.14"
+pip install --upgrade nucleusiq-ollama nucleusiq-anthropic
+```
+
+### Highlights
+
+| Area | Change |
+|------|--------|
+| **Stop reason** | Every run sets `result.termination_reason`. |
+| **Diagnostics** | `result.diagnostics` is always on (no task text). Independent of `enable_tracing`. |
+| **Schema** | `response_format` is validated. Read `result.parsed`, not `result` itself. |
+| **Coverage** | Declare `Task.resources`. One follow-up on gaps. Optional abstain via `evidence_gate_enforce=True`. |
+| **Critic** | Partial evidence cannot FAIL an answer on its own (downgraded to UNCERTAIN). |
+| **Timeouts** | `llm_call_timeout` / `step_timeout` are enforced **only when set explicitly**. `max_execution_time` (default 3600 s) is enforced. |
+
+`result.output` / `str(result)` still return the raw text.
+
+Upstream: **[CHANGELOG.md — 0.7.14](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0714--2026-09-19)**. [Release notes](../../../reference/release-notes/v0.7.14.md).
 
 ## From v0.7.12 to v0.7.13
 

@@ -1,6 +1,6 @@
 # Context Window Management
 
-*Introduced in v0.7.6; stabilized in v0.7.7 (Context Management v2); complemented in **v0.7.8** by run-local workspace/evidence/corpus state (separate from transcript compaction).*
+*Introduced in v0.7.6; stabilized in v0.7.7 (Context Management v2); complemented in **v0.7.8** by run-local workspace/evidence/corpus state (separate from transcript compaction). **v0.7.14** writes compacted transcripts back, sizes hand-offs from `BudgetResolver`, and gives context-management tools their own cap.*
 
 Tool-heavy agents can fill the context window, leaving no room for the LLM's final response. NucleusIQ automatically tracks and compacts context to keep it within budget.
 
@@ -110,6 +110,17 @@ If you don't pass a `ContextConfig`, no context management is applied — the ag
 Compaction and masking still manage **tokens in the chat transcript**. **v0.7.8** adds an optional **per-run** stack—workspace notes, an evidence dossier, a lexical text corpus (L5), automatic promotion/indexing after tool results (L4.5), and phase/evidence-gate telemetry (L6). These subsystems use **`AgentConfig`** fields such as **`evidence_gate_required_tags`** and **`context_tool_result_corpus_max_chars`**, and expose summaries under **`AgentResult.metadata`**.
 
 For architecture, tool names, and limits, read **[Run-local context state](run-local-context-state.md)**.
+
+## v0.7.14 — Harness-aware context
+
+- **Write-back** — `prepare()` used to shrink only the copy sent to the LLM. The live transcript is now replaced with the reduced view, so the next turn cannot re-trigger the same emergency compaction.
+- **Window-derived budgets** — Critic evidence, Refiner summaries, and COMPLEX findings size from `BudgetResolver` (via `ContextEngine.budgets`), not hardcoded `2000` / `8000` / `12000`.
+- **Derived `response_reserve`** — the old fixed 8 192 is kept on 128K windows; on an 8K model it now shrinks so utilization is not pinned at 100 %.
+- **Context-tool budget** — `recall_*` / workspace / evidence / corpus calls have `max_context_tool_calls` (default `2 × max_tool_calls`). Exhaustion stops with `context_tool_budget`.
+- **No-progress guard** — two identical tool rounds nudge the model; a third stops with `no_progress`.
+- **Unseen evidence** — oversized current-turn results are offloaded as recallable previews instead of being evicted before the model reads them.
+
+Inspect the resolved numbers on `result.diagnostics` (`config_resolved["budgets"]`, `config_resolved["response_reserve"]`).
 
 ## See also
 
