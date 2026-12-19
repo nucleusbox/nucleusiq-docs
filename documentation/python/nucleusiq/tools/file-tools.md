@@ -130,5 +130,5 @@ result = await agent.execute({"id": "file-tools-2", "objective": "What are the t
 
 ## See also
 
-- [Tools overview](../tools.md) — All tool types
+- [Tools overview](overview.md) — All tool types
 - [File handling guide](../guides/file-handling.md) — Attachment vs Tool decision guide

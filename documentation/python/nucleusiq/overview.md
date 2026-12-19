@@ -200,7 +200,7 @@ See the [Install](install.md) and [Quickstart](quickstart.md) guides to get star
 -   :material-wrench: **Flexible tools**
     ---
     `@tool` decorator, built-in file tools, provider native tools, and the universal **MCP adapter** (**beta**) for GitHub, Slack, Postgres, Stripe, and any custom MCP server.
-    [:octicons-arrow-right-24: Tools](tools.md) · [:octicons-arrow-right-24: MCP](guides/mcp-integration.md)
+    [:octicons-arrow-right-24: Tools](tools/overview.md) · [:octicons-arrow-right-24: MCP](guides/mcp-integration.md)
 
 -   :material-memory: **Context management**
     ---

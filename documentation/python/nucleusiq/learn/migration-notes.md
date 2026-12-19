@@ -46,7 +46,7 @@ pip install --upgrade nucleusiq-openai nucleusiq-gemini nucleusiq-anthropic nucl
 | **Security** | Runtime floors in published metadata. Upgrade the packages you install, not only core. |
 | **Python** | **≥3.12** on every package. 3.10 / 3.11 are no longer supported. |
 
-SerpApi usage: [Web search](../tools.md#serpapi).
+SerpApi usage: [Web search](../tools/overview.md#serpapi).
 
 Upstream: **[CHANGELOG.md — 0.7.15](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0715--2026-12-19)**. [Release notes](../../../reference/release-notes/v0.7.15.md).
 

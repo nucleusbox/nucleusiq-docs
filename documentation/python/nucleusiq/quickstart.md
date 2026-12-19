@@ -358,7 +358,7 @@ See [Context management](context-management.md) for the full guide.
 - [Execution modes](execution-modes.md) — Direct vs Standard vs Autonomous
 - [Prompts](prompts.md) — Prompt techniques and the mandatory prompt system
 - [Context management](context-management.md) — Context window management
-- [Tools](tools.md) — Built-in tools, `@tool` decorator, and provider native tools
+- [Tools](tools/overview.md) — Built-in tools, `@tool` decorator, and provider native tools
 - [Providers](providers.md) — OpenAI, OpenAI-compatible, Gemini, Anthropic, Groq, Ollama, and provider portability
 - [Usage tracking](usage-tracking.md) — Token usage and cost estimation
 - [Plugins](plugins/overview.md) — 10 built-in plugins for guardrails and control

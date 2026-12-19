@@ -283,7 +283,7 @@ asyncio.run(main())
 
 ## See also
 
-- [Tools overview](../tools.md) — All four tool types
+- [Tools overview](overview.md) — All four tool types
 - [`@tool` decorator](tool-decorator.md) — Create tools from functions
 - [MCP integration guide](../guides/mcp-integration.md) — Universal MCP adapter (**beta** `nucleusiq-mcp`), transports, auth, observability
 - [MCP quickstart](../examples/mcp-quickstart.md) — Copy-paste MCP patterns across providers

@@ -308,6 +308,6 @@ Notebook demo: **[notebooks/agents/mcp_tools_showcase.ipynb](https://github.com/
 
 - **[MCP integration guide](../guides/mcp-integration.md)** — Full scope, auth, transports, filtering, OAuth, observability, comparison vs OpenAI server-side MCP.
 - **[Providers](../providers.md)** — MCP works with **every** provider (OpenAI, Anthropic, Gemini, Groq, Ollama, Mock).
-- **[Tools overview](../tools.md)** — All four ways to add tools.
+- **[Tools overview](../tools/overview.md)** — All four ways to add tools.
 - **[Anthropic quickstart](anthropic-quickstart.md)** — The LLM used in most examples on this page.
 - **[Installation](../install.md)** — Package matrix, `nucleusiq[mcp]` extras, env vars.

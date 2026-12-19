@@ -18,7 +18,7 @@ Python SDK documentation for building agents with NucleusIQ.
 
 ## Runtime features
 
-- [Tools](nucleusiq/tools.md)
+- [Tools](nucleusiq/tools/overview.md)
 - [Attachments](nucleusiq/attachments.md)
 - [Memory](nucleusiq/memory.md)
 - [Usage tracking](nucleusiq/usage-tracking.md)

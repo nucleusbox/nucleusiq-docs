@@ -370,7 +370,7 @@ Override a child window only with `sub_agent_context`.
 
 **Why.** Autonomous research jobs needed a local search tool that works on every provider, not only hosted `web_search`.
 
-**What improved.** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. Title / URL / snippet only. v0.7.15 adds `provider="serpapi"` for Google organic results with an API key only. See [Web search](../tools.md#web-search).
+**What improved.** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. Title / URL / snippet only. v0.7.15 adds `provider="serpapi"` for Google organic results with an API key only. See [Web search](../tools/overview.md#web-search).
 
 ## Reading `AgentResult`
 

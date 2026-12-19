@@ -277,7 +277,7 @@ See [Context management](context-management.md) for details.
 
 - [Agents](agents.md) — Agent configuration and lifecycle
 - [Context management](context-management.md) — Context window management
-- [Tools](tools.md) — Built-in tools, `@tool` decorator, and provider native tools
+- [Tools](tools/overview.md) — Built-in tools, `@tool` decorator, and provider native tools
 - [Strategy guide](guides/strategy.md) — Detailed mode selection guidance
 - [Autonomous mode](guides/autonomous-mode.md) — why the harness changed and how to use it
 - [Examples: Autonomous workflow](examples/autonomous-workflow.md) — Invoice extraction with `Task.resources`, schema, and diagnostics

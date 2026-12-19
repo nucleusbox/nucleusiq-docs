@@ -441,6 +441,6 @@ This structured context makes it straightforward to build dashboards, set up Pag
 - [Gemini provider](../guides/gemini-provider.md) — Gemini-specific error mapping
 - [OpenAI provider](../guides/openai-provider.md) — OpenAI-specific error mapping
 - [Providers](../providers.md) — Provider architecture
-- [Tools](../tools.md) — Tool registration and execution
+- [Tools](../tools/overview.md) — Tool registration and execution
 - [Agents](../agents.md) — Agent modes and lifecycle
 - [Structured output](../structured-output.md) — Schema-based output parsing

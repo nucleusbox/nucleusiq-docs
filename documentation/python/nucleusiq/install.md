@@ -205,7 +205,7 @@ except PackageNotFoundError:
     # export GOOGLE_CSE_ID=...
     ```
 
-    See [Web search](tools.md#web-search).
+    See [Web search](tools/overview.md#web-search).
 
 === "MCP (server-specific)"
 

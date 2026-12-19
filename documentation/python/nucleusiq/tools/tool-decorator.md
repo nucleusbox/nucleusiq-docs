@@ -240,5 +240,5 @@ Existing `BaseTool` subclasses continue to work unchanged.
 
 ## See also
 
-- [Tools overview](../tools.md) — Built-in tools and custom tool patterns
+- [Tools overview](overview.md) — Built-in tools and custom tool patterns
 - [Tool integration patterns](integration.md) — Combining tools with agents

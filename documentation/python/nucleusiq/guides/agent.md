@@ -196,6 +196,6 @@ agent = Agent(
 - [Context management](../context-management.md) — Context window management
 - [Prompts](../prompts.md) — Prompt techniques
 - [Execution modes](../execution-modes.md) — Direct, Standard, Autonomous
-- [Tools](../tools.md) — `@tool` decorator, built-in tools, provider native tools
+- [Tools](../tools/overview.md) — `@tool` decorator, built-in tools, provider native tools
 - [Memory](../memory.md) — Conversation history strategies
 - [Plugins](../plugins/overview.md) — 10 built-in plugins

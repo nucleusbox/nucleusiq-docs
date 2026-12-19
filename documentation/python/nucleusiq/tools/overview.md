@@ -6,8 +6,8 @@ NucleusIQ provides **four** ways to create tools:
 
 1. **`@tool` decorator** — create tools from plain functions (recommended for most cases)
 2. **`BaseTool` subclass** — full control with custom initialization and execution
-3. **Provider native tools** — server-side tools from OpenAI and Gemini (**Anthropic**, Groq, and **Ollama** route tool calls through **`@tool`** / function tools in Phase A — see [Tool integration patterns](tools/integration.md))
-4. **MCP tool adapter (beta)** — connect any [Model Context Protocol](https://modelcontextprotocol.io/) server (GitHub, Slack, Postgres, Stripe, your own) as native `BaseTool` instances via **`nucleusiq-mcp`** — works across **every** LLM provider; supports stdio + Streamable HTTP + SSE transports and OAuth 2.1 / Bearer / Env / custom auth. See the [MCP integration guide](guides/mcp-integration.md).
+3. **Provider native tools** — server-side tools from OpenAI and Gemini (**Anthropic**, Groq, and **Ollama** route tool calls through **`@tool`** / function tools in Phase A — see [Tool integration patterns](integration.md))
+4. **MCP tool adapter (beta)** — connect any [Model Context Protocol](https://modelcontextprotocol.io/) server (GitHub, Slack, Postgres, Stripe, your own) as native `BaseTool` instances via **`nucleusiq-mcp`** — works across **every** LLM provider; supports stdio + Streamable HTTP + SSE transports and OAuth 2.1 / Bearer / Env / custom auth. See the [MCP integration guide](../guides/mcp-integration.md).
 
 ## @tool decorator (v0.6.0+)
 
@@ -41,7 +41,7 @@ agent = Agent(
 
 The decorator auto-generates a JSON schema spec from type hints and docstring. Both sync and async functions are supported.
 
-See the full [`@tool` decorator guide](tools/tool-decorator.md) for all forms, type mapping, Pydantic validation, and docstring parsing.
+See the full [`@tool` decorator guide](tool-decorator.md) for all forms, type mapping, Pydantic validation, and docstring parsing.
 
 ## Web search {#web-search}
 
@@ -68,7 +68,7 @@ tools = [WebSearchTool(allowed_domains=["docs.python.org", "peps.python.org"])]
 
 The model calls `web_search` with `query` (and optional `max_results`). Constructor-only `allowed_domains` / `blocked_domains` filter hostnames. Custom adapters register with `WebSearchBackendFactory.register`.
 
-This is a **local** tool (`executed_by="local"`). Provider-hosted search (OpenAI `OpenAITool.web_search()`, Anthropic `AnthropicTool.web_search()`, Gemini `GeminiTool.google_search()`) is separate — see [Native server tools](guides/native-server-tools.md).
+This is a **local** tool (`executed_by="local"`). Provider-hosted search (OpenAI `OpenAITool.web_search()`, Anthropic `AnthropicTool.web_search()`, Gemini `GeminiTool.google_search()`) is separate — see [Native server tools](../guides/native-server-tools.md).
 
 ### Backends
 
@@ -276,7 +276,7 @@ for tc in result.tool_calls:
     print(tc.name, "<-", tc.source)   # e.g. "list_issues  <-  mcp://server=github (path=A)"
 ```
 
-See the **[MCP integration guide](guides/mcp-integration.md)** for transports (stdio, Streamable HTTP, SSE), auth strategies (Bearer, OAuth 2.1, Env, Custom), filtering/renaming, graceful degradation, and the **[MCP quickstart](examples/mcp-quickstart.md)** for copy-paste patterns.
+See the **[MCP integration guide](../guides/mcp-integration.md)** for transports (stdio, Streamable HTTP, SSE), auth strategies (Bearer, OAuth 2.1, Env, Custom), filtering/renaming, graceful degradation, and the **[MCP quickstart](../examples/mcp-quickstart.md)** for copy-paste patterns.
 
 ## Mixing tool types
 
@@ -311,12 +311,12 @@ agent = Agent(
 
 ## See also
 
-- [`@tool` decorator guide](tools/tool-decorator.md) — Full decorator documentation
-- [Built-in tools](tools/built-in.md) — File tools + `WebSearchTool`
-- [File handling guide](guides/file-handling.md) — Attachment vs Tool vs Both
-- [MCP integration guide](guides/mcp-integration.md) — Universal Model Context Protocol adapter (**beta**)
-- [MCP quickstart](examples/mcp-quickstart.md) — Copy-paste MCP patterns across providers
-- [Anthropic provider](guides/anthropic-provider.md) — Claude Messages API (**alpha**)
-- [Tool integration patterns](tools/integration.md) — Advanced patterns (includes MCP + **Anthropic** alpha)
-- [Ollama provider](guides/ollama-provider.md) — Capability matrix for local inference (**alpha**)
-- [Attachments](attachments.md) — File-as-context for prompts
+- [`@tool` decorator guide](tool-decorator.md) — Full decorator documentation
+- [Built-in tools](built-in.md) — File tools + `WebSearchTool`
+- [File handling guide](../guides/file-handling.md) — Attachment vs Tool vs Both
+- [MCP integration guide](../guides/mcp-integration.md) — Universal Model Context Protocol adapter (**beta**)
+- [MCP quickstart](../examples/mcp-quickstart.md) — Copy-paste MCP patterns across providers
+- [Anthropic provider](../guides/anthropic-provider.md) — Claude Messages API (**alpha**)
+- [Tool integration patterns](integration.md) — Advanced patterns (includes MCP + **Anthropic** alpha)
+- [Ollama provider](../guides/ollama-provider.md) — Capability matrix for local inference (**alpha**)
+- [Attachments](../attachments.md) — File-as-context for prompts
