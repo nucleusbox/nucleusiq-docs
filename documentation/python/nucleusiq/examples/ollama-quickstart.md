@@ -4,14 +4,14 @@ Use **local or hosted [Ollama](https://ollama.com/)** with NucleusIQ through **`
 
 !!! success "Stable"
 
-    **`nucleusiq-ollama` 0.2.2** — native `/api/chat`. Requires **`nucleusiq>=0.7.12`**. Multi-turn tool `arguments` are sent as a mapping. For Ollama's OpenAI `/v1` shim, use the [OpenAI-compatible quickstart](openai-compatible-quickstart.md) instead.
+    **`nucleusiq-ollama` 0.2.3** — native `/api/chat`. Requires **`nucleusiq>=0.7.12`** and **Python ≥3.12**. Multi-turn tool `arguments` are sent as a mapping. For Ollama's OpenAI `/v1` shim, use the [OpenAI-compatible quickstart](openai-compatible-quickstart.md) instead.
 
 **Pattern:** **`BaseOllama(..., async_mode=True)`**, **`await agent.initialize()`**, mandatory **`prompt=`**.
 
 ## Setup
 
 ```bash
-pip install "nucleusiq>=0.7.14" "nucleusiq-ollama>=0.2.2,<0.3"
+pip install "nucleusiq>=0.7.15" "nucleusiq-ollama>=0.2.3,<0.3"
 # Ensure Ollama is running and you have pulled a model, e.g.:
 # ollama pull llama3.2
 ```

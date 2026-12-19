@@ -15,9 +15,9 @@ NucleusIQ uses provider packages so your agent code stays stable while model bac
 | `nucleusiq-openai` | LLM provider | 🟢 **Stable** — Chat Completions + Responses API | `pip install nucleusiq-openai` |
 | `nucleusiq-openai-compatible` | Inference provider | 🟢 **Stable** — any Chat Completions server (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI **v1**, …); **`nucleusiq>=0.7.13`** | `pip install nucleusiq-openai-compatible` |
 | `nucleusiq-gemini` | LLM provider | 🟢 **Stable** — Google GenAI SDK (GA) | `pip install nucleusiq-gemini` |
-| `nucleusiq-anthropic` | LLM provider | 🟢 **Stable 0.2.2** — Claude Messages API (`anthropic` SDK); nested structured-output fix; **`nucleusiq>=0.7.12`** | `pip install nucleusiq-anthropic` |
+| `nucleusiq-anthropic` | LLM provider | 🟢 **Stable 0.2.3** — Claude Messages API (`anthropic` SDK); nested structured-output fix; **`nucleusiq>=0.7.12`** | `pip install nucleusiq-anthropic` |
 | `nucleusiq-groq` | Inference provider | 🟢 **Stable** — Groq Chat Completions (`groq` SDK); **`nucleusiq>=0.7.12`** | `pip install nucleusiq-groq` |
-| `nucleusiq-ollama` | Inference provider | 🟢 **Stable 0.2.2** — Ollama **native `/api/chat`** (`ollama` SDK); multi-turn tool-args mapping; **`nucleusiq>=0.7.12`** | `pip install nucleusiq-ollama` |
+| `nucleusiq-ollama` | Inference provider | 🟢 **Stable 0.2.3** — Ollama **native `/api/chat`** (`ollama` SDK); multi-turn tool-args mapping; **`nucleusiq>=0.7.12`** | `pip install nucleusiq-ollama` |
 
 ## Tool adapters
 
@@ -25,7 +25,7 @@ NucleusIQ also ships **tool adapters** — provider-agnostic packages that expos
 
 | Package | Category | Status | Install |
 |---------|----------|--------|---------|
-| `nucleusiq-mcp` | Tool adapter | 🟢 **Stable** — Universal **[Model Context Protocol](https://modelcontextprotocol.io/)** client built on the official `mcp` SDK; stdio + Streamable HTTP + SSE; Bearer / OAuth 2.1 / Env / custom auth; **`nucleusiq>=0.7.12`**, **`mcp>=1.28.1`** | `pip install "nucleusiq[mcp]"` |
+| `nucleusiq-mcp` | Tool adapter | 🟢 **Stable** — Universal **[Model Context Protocol](https://modelcontextprotocol.io/)** client built on the official `mcp` SDK; stdio + Streamable HTTP + SSE; Bearer / OAuth 2.1 / Env / custom auth; **`nucleusiq>=0.7.12`**, **`mcp>=1.30.0`** | `pip install "nucleusiq[mcp]"` |
 
 See the **[MCP integration guide](guides/mcp-integration.md)** for the full universal-adapter walkthrough and the comparison to **OpenAI's server-side MCP** path.
 
@@ -198,7 +198,7 @@ Each provider can expose server-side tools:
 
 Native tools are accessed via provider-specific factories (`OpenAITool`, `GeminiTool`) and can be mixed with framework-level tools in the same agent.
 
-**Cross-provider local search (v0.7.14):** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. This is a local tool, not a hosted provider factory. See [Web search](tools.md#web-search).
+**Cross-provider local search (v0.7.14; SerpApi in v0.7.15):** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. Paid backends include `provider="serpapi"` (Google organic results, API key only). This is a local tool, not a hosted provider factory. See [Web search](tools.md#web-search).
 
 ### Cross-provider tools via `nucleusiq-mcp`
 

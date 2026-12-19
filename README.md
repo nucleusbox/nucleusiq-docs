@@ -8,7 +8,7 @@ Documentation project for NucleusIQ, built with MkDocs and Material for MkDocs. 
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.12+
 - [Poetry](https://python-poetry.org/docs/#installation) (recommended), or use `pip install poetry` inside your environment
 
 ## Local setup

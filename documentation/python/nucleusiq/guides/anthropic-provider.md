@@ -1,10 +1,11 @@
 # Anthropic (Claude) provider
 
-!!! success "🟢 Stable — `nucleusiq-anthropic` 0.2.2 (Phase B feature-complete)"
+!!! success "🟢 Stable — `nucleusiq-anthropic` 0.2.3 (Phase B feature-complete)"
 
-    **`nucleusiq-anthropic` 0.2.2** ships as **`Development Status :: 5 - Production/Stable`**. It connects **Claude** to NucleusIQ through the **Messages API** and the official **`anthropic`** Python SDK (**`AsyncAnthropic` / `Anthropic`**), with full Phase B feature parity. Declares `PROVIDER_NAME` plus `httpx` / `pydantic`.
+    **`nucleusiq-anthropic` 0.2.3** ships as **`Development Status :: 5 - Production/Stable`**. It connects **Claude** to NucleusIQ through the **Messages API** and the official **`anthropic`** Python SDK (**`AsyncAnthropic` / `Anthropic`**), with full Phase B feature parity. Declares `PROVIDER_NAME` plus `httpx` / `pydantic`.
 
-    - **Requires** **`nucleusiq>=0.7.12`** and **`anthropic>=0.40,<1`**.
+    - **Requires** **`nucleusiq>=0.7.12`**, **Python ≥3.12**, and **`anthropic>=0.40,<2`**.
+    - **0.2.3** widens the SDK upper bound to `<2`. This is not an Anthropic SDK 2.x migration.
     - **0.2.2** sets `additionalProperties: false` on **every** nested object in structured-output schemas. Claude's grammar rejects a root-only closer. Gemini strips that keyword on purpose — do not apply this closer there.
     - All Phase B features are covered by both unit tests and live API tests.
 
@@ -53,7 +54,7 @@ pip install nucleusiq nucleusiq-anthropic
 Pin the stable line for reproducible builds:
 
 ```bash
-pip install "nucleusiq>=0.7.14" "nucleusiq-anthropic>=0.2.2,<0.3"
+pip install "nucleusiq>=0.7.15" "nucleusiq-anthropic>=0.2.3,<0.3"
 ```
 
 ## Environment

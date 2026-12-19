@@ -4,9 +4,9 @@ The **`nucleusiq-openai-compatible`** package runs NucleusIQ agents against **an
 
 Use it for **vLLM**, **SGLang**, **TGI**, **llama.cpp**, **LM Studio**, **NVIDIA NIM**, Ollama's `/v1` shim, and OpenAI-compatible clouds (OpenRouter, Together, Fireworks, DeepInfra, Databricks, LiteLLM, **Azure OpenAI v1**).
 
-!!! success "🟢 New in v0.7.13 — `nucleusiq-openai-compatible` 0.1.0 Stable"
+!!! success "🟢 `nucleusiq-openai-compatible` 0.1.1 (v0.7.15)"
 
-    Requires **`nucleusiq>=0.7.13`**. **675 tests, 99.40% coverage.**
+    Requires **`nucleusiq>=0.7.13`** and **Python ≥3.12**. **675 tests, 99.40% coverage.** **0.1.1** floors `certifi>=2026.10.18` and tokenizer-extra `filelock>=4.3.0`.
 
     This is a **separate package** from [`nucleusiq-openai`](openai-provider.md). The cloud OpenAI adapter owns Responses API, hosted tools, and tiktoken. This package owns self-hosted and third-party Chat Completions servers. It does **not** depend on `nucleusiq-openai`.
 
@@ -29,7 +29,7 @@ This package declares capabilities. Nothing is inferred from `my-finetune-v3`.
 ## Installation
 
 ```bash
-pip install "nucleusiq>=0.7.13" nucleusiq-openai-compatible
+pip install "nucleusiq>=0.7.15" nucleusiq-openai-compatible
 ```
 
 Optional: exact token counts with a Hugging Face tokenizer (tiktoken is not used):

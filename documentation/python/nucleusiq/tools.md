@@ -45,7 +45,7 @@ See the full [`@tool` decorator guide](tools/tool-decorator.md) for all forms, t
 
 ## Web search {#web-search}
 
-*New in v0.7.14.* `WebSearchTool` is a first-class core tool. Default backend is **DuckDuckGo** (no API key; `ddgs` is a core dependency). Results are title / URL / snippet only — no page fetch. Public `http(s)` URLs only (blocks `javascript:`, `file:`, localhost, private IPs).
+*New in v0.7.14. SerpApi backend added in v0.7.15.* `WebSearchTool` is a first-class core tool. Default backend is **DuckDuckGo** (no API key; `ddgs` is a core dependency). Results are title / URL / snippet only — no page fetch. Public `http(s)` URLs only (blocks `javascript:`, `file:`, localhost, private IPs).
 
 ```python
 from nucleusiq.tools import WebSearchTool
@@ -62,12 +62,64 @@ tools = [WebSearchTool(allowed_domains=["docs.python.org", "peps.python.org"])]
 # WebSearchTool(provider="brave", api_key="...")
 # WebSearchTool(provider="tavily", api_key="...")
 # WebSearchTool(provider="serper", api_key="...")
+# WebSearchTool(provider="serpapi", api_key="...")   # v0.7.15 — Google results, API key only
 # WebSearchTool(provider="bing")  # free Bing index via ddgs; Microsoft retired the official API
 ```
 
 The model calls `web_search` with `query` (and optional `max_results`). Constructor-only `allowed_domains` / `blocked_domains` filter hostnames. Custom adapters register with `WebSearchBackendFactory.register`.
 
 This is a **local** tool (`executed_by="local"`). Provider-hosted search (OpenAI `OpenAITool.web_search()`, Anthropic `AnthropicTool.web_search()`, Gemini `GeminiTool.google_search()`) is separate — see [Native server tools](guides/native-server-tools.md).
+
+### Backends
+
+| `provider=` | Engine | Credentials | Notes |
+|-------------|--------|-------------|-------|
+| *(default)* / `"duckduckgo"` | DuckDuckGo via `ddgs` | none | Free. Default. |
+| `"bing"` | Bing index via `ddgs` | none | Free. Official Bing Web Search API was retired in 2025. |
+| `"google"` | Google Programmable Search | `api_key` + `search_engine_id`, or `GOOGLE_API_KEY` / `GOOGLE_CSE_API_KEY` + `GOOGLE_CSE_ID` | Official Google CSE. |
+| `"brave"` | Brave Search | `api_key` or `BRAVE_API_KEY` | |
+| `"tavily"` | Tavily | `api_key` or `TAVILY_API_KEY` | |
+| `"serper"` | Serper (Google) | `api_key` or `SERPER_API_KEY` | Google results, API key only. |
+| `"serpapi"` | SerpApi (Google organic) | `api_key` or `SERPAPI_API_KEY` | **v0.7.15.** Google results, API key only — no CSE id. |
+
+Paid adapters use stdlib HTTP. No extra package is required.
+
+### SerpApi {#serpapi}
+
+*New in v0.7.15.* Use SerpApi when you want **Google organic results** and you do **not** want to create a Programmable Search Engine.
+
+```python
+from nucleusiq.agents import Agent
+from nucleusiq.agents.config import AgentConfig, ExecutionMode
+from nucleusiq.prompts.zero_shot import ZeroShotPrompt
+from nucleusiq.tools import WebSearchTool
+from nucleusiq_openai import BaseOpenAI
+
+# Prefer the environment so the key never lands in source:
+#   export SERPAPI_API_KEY=...
+# NucleusIQ also loads a project-root .env automatically.
+tools = [WebSearchTool(provider="serpapi")]
+# Or pass the key explicitly:
+# tools = [WebSearchTool(provider="serpapi", api_key="...")]
+
+agent = Agent(
+    name="researcher",
+    prompt=ZeroShotPrompt().configure(
+        system="Search the web when you need current facts. Cite titles and URLs.",
+    ),
+    llm=BaseOpenAI(model_name="gpt-4.1-mini"),
+    tools=tools,
+    config=AgentConfig(execution_mode=ExecutionMode.STANDARD),
+)
+```
+
+- Get a key at [serpapi.com/nucleusiq](https://serpapi.com/nucleusiq).
+- Missing key raises at construction and names `SERPAPI_API_KEY`.
+- The adapter requests `engine=google` and maps `organic_results` to title / URL / snippet.
+- A search that ran but matched nothing returns an empty list (not an error).
+- Combine with `allowed_domains` / `blocked_domains` the same way as every other backend.
+
+`provider="google"` is still the official CSE path when you already have a search-engine id. `provider="serper"` is the other Google-without-CSE option.
 
 ## Built-in file tools
 

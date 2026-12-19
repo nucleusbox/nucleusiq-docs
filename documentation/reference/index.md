@@ -2,14 +2,15 @@
 
 Release and project reference documents.
 
-!!! success "v0.7.14 — Autonomous harness hardening (2026-09-19)"
+!!! success "v0.7.15 — SerpApi + security floors (2026-12-19)"
 
-    Named `termination_reason`, always-on run diagnostics, enforced `response_format`, window-derived budgets, Critic/Refiner evidence parity, coverage follow-up, and `WebSearchTool`. Provider patches: **`nucleusiq-ollama` 0.2.2**, **`nucleusiq-anthropic` 0.2.2**.
+    `WebSearchTool(provider="serpapi")`, runtime security floors for `pip` installs, and **Python ≥3.12** on every package.
 
-    [→ Full v0.7.14 release notes](release-notes/v0.7.14.md) · [Autonomous mode guide](../python/nucleusiq/guides/autonomous-mode.md)
+    [→ Full v0.7.15 release notes](release-notes/v0.7.15.md) · [Web search](../python/nucleusiq/tools.md#web-search)
 
 ## Release history
 
+- **[v0.7.15](release-notes/v0.7.15.md)** — SerpApi web search; security floors; Python 3.12
 - **[v0.7.14](release-notes/v0.7.14.md)** — Autonomous harness hardening; `WebSearchTool`; Ollama / Anthropic patches
 - **[v0.7.13](release-notes/v0.7.13.md)** — OpenAI-compatible provider; declared `PROVIDER_NAME`; Dependabot cleared
 - **[v0.7.12](release-notes/v0.7.12.md)** — coordinated stable release; all providers Stable

@@ -2,11 +2,11 @@
 
 The NucleusIQ OpenAI provider (`nucleusiq-openai`) integrates OpenAI's Chat Completions and Responses API with automatic routing between them.
 
-!!! success "🟢 `nucleusiq-openai` 0.7.1 (v0.7.13)"
+!!! success "🟢 `nucleusiq-openai` 0.7.2 (v0.7.15)"
 
-    Requires **`nucleusiq>=0.7.12`**. **239 unit tests** passing.
+    Requires **`nucleusiq>=0.7.12`** and **Python ≥3.12**. **239 unit tests** passing.
 
-    **New in 0.7.1** — Responses API usage accounting. Non-streaming `call()` no longer reports 0 tokens / $0.00. Streaming maps `input_tokens` / `output_tokens` to `prompt_tokens` / `completion_tokens`.
+    **0.7.2** widens the SDK range to `openai>=1.0,<4.0` and floors `urllib3>=2.8.0`. **0.7.1** added Responses API usage accounting.
 
     **Self-hosted / vLLM / Azure OpenAI v1?** Use [`nucleusiq-openai-compatible`](openai-compatible-provider.md) instead of `BaseOpenAI(base_url=...)`. This package owns OpenAI cloud (Responses API, hosted tools, tiktoken).
 
@@ -21,7 +21,7 @@ pip install nucleusiq nucleusiq-openai
 Pin the stable line:
 
 ```bash
-pip install "nucleusiq>=0.7.12" "nucleusiq-openai>=0.7.1,<0.8"
+pip install "nucleusiq>=0.7.15" "nucleusiq-openai>=0.7.2,<0.8"
 ```
 
 Set your API key:

@@ -4,7 +4,7 @@
 
 ```bash
 pip install nucleusiq
-# Requires Python 3.10+
+# Requires Python 3.12+ (v0.7.15)
 ```
 
 ```bash
@@ -24,7 +24,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
 === "OpenAI-compatible (self-hosted / BYOM)"
 
     ```bash
-    pip install "nucleusiq>=0.7.14" nucleusiq-openai-compatible
+    pip install "nucleusiq>=0.7.15" nucleusiq-openai-compatible
     ```
 
     Use this for **vLLM**, **SGLang**, **TGI**, **llama.cpp**, **LM Studio**, **NVIDIA NIM**, Ollama `/v1`, OpenRouter, Together, and **Azure OpenAI v1**. See the [OpenAI-compatible provider guide](guides/openai-compatible-provider.md).
@@ -41,7 +41,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-anthropic
     ```
 
-    Stable — pin if needed: `pip install "nucleusiq>=0.7.14" "nucleusiq-anthropic>=0.2.2,<0.3"`
+    Stable — pin if needed: `pip install "nucleusiq>=0.7.15" "nucleusiq-anthropic>=0.2.3,<0.3"`
 
 === "Groq"
 
@@ -49,7 +49,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-groq
     ```
 
-    Stable — pin if needed: `pip install "nucleusiq>=0.7.12" "nucleusiq-groq>=0.1.1,<0.2"`
+    Stable — pin if needed: `pip install "nucleusiq>=0.7.15" "nucleusiq-groq>=0.1.2,<0.2"`
 
 === "Ollama"
 
@@ -57,7 +57,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-ollama
     ```
 
-    Stable native Ollama API — pin if needed: `pip install "nucleusiq>=0.7.14" "nucleusiq-ollama>=0.2.2,<0.3"`. For Ollama's OpenAI `/v1` shim, use `nucleusiq-openai-compatible` instead.
+    Stable native Ollama API — pin if needed: `pip install "nucleusiq>=0.7.15" "nucleusiq-ollama>=0.2.3,<0.3"`. For Ollama's OpenAI `/v1` shim, use `nucleusiq-openai-compatible` instead.
 
 === "Both (OpenAI + Gemini)"
 
@@ -86,10 +86,10 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install "nucleusiq[mcp]" nucleusiq-anthropic     # or any provider
 
     # Or pin the adapter directly
-    pip install "nucleusiq>=0.7.12" "nucleusiq-mcp>=0.1.1,<0.2"
+    pip install "nucleusiq>=0.7.15" "nucleusiq-mcp>=0.1.2,<0.2"
     ```
 
-    **Stable** — universal MCP adapter built on the official **`mcp`** SDK. Works with **every** provider (OpenAI, Anthropic, Gemini, Groq, Ollama, OpenAI-compatible). Supports **stdio + Streamable HTTP + SSE** transports and Bearer / OAuth 2.1 / Env / custom-header auth. Requires **`nucleusiq>=0.7.12`** and **`mcp>=1.28.1,<2`**. See the [MCP integration guide](guides/mcp-integration.md).
+    **Stable** — universal MCP adapter built on the official **`mcp`** SDK. Works with **every** provider (OpenAI, Anthropic, Gemini, Groq, Ollama, OpenAI-compatible). Supports **stdio + Streamable HTTP + SSE** transports and Bearer / OAuth 2.1 / Env / custom-header auth. Requires **`nucleusiq>=0.7.12`** and **`mcp>=1.30.0,<2`**. See the [MCP integration guide](guides/mcp-integration.md).
 
     **Node.js + `npx` 18+** are required if you connect to **stdio** servers shipped as `@modelcontextprotocol/server-...` npm packages.
 
@@ -192,6 +192,21 @@ except PackageNotFoundError:
     # export OLLAMA_MODEL=llama3.2
     ```
 
+=== "Web search (optional paid backends)"
+
+    ```bash
+    # Default WebSearchTool() uses DuckDuckGo — no key.
+    # Paid backends read these if you do not pass api_key=:
+    # export SERPAPI_API_KEY=...     # provider="serpapi" (v0.7.15)
+    # export SERPER_API_KEY=...
+    # export BRAVE_API_KEY=...
+    # export TAVILY_API_KEY=...
+    # export GOOGLE_API_KEY=...      # provider="google" also needs GOOGLE_CSE_ID
+    # export GOOGLE_CSE_ID=...
+    ```
+
+    See [Web search](tools.md#web-search).
+
 === "MCP (server-specific)"
 
     ```bash
@@ -215,6 +230,7 @@ GROQ_API_KEY=gsk_...
 # OPENAI_COMPATIBLE_API_KEY=
 # OLLAMA_HOST=
 # OLLAMA_API_KEY=
+# SERPAPI_API_KEY=
 ```
 
 NucleusIQ automatically loads `.env` files from the project root.
@@ -225,14 +241,14 @@ NucleusIQ is a monorepo with independently installable packages:
 
 | Package | Version | Description | Depends on |
 |---------|---------|-------------|-----------|
-| `nucleusiq` | **0.7.14** | Core framework; Autonomous harness hardening; `WebSearchTool`; optional **`nucleusiq[http]`**, **`nucleusiq[mcp]`** | — |
-| `nucleusiq-openai-compatible` | **0.1.0** | Self-hosted / BYOM Chat Completions (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI v1, …) | `nucleusiq>=0.7.13` |
-| `nucleusiq-openai` | **0.7.1** | OpenAI cloud (Chat Completions + Responses API) | `nucleusiq>=0.7.12` |
-| `nucleusiq-gemini` | **0.3.1** | Google Gemini provider | `nucleusiq>=0.7.12` |
-| `nucleusiq-anthropic` | **0.2.2** | Claude Messages API (`anthropic` SDK); nested structured-output fix | `nucleusiq>=0.7.12`, `anthropic>=0.40,<1` |
-| `nucleusiq-groq` | **0.1.1** | Groq Chat Completions (`groq` SDK) | `nucleusiq>=0.7.12`, `groq>=1.2,<2` |
-| `nucleusiq-ollama` | **0.2.2** | Ollama native `/api/chat` (`ollama` SDK); multi-turn tool-args fix | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
-| `nucleusiq-mcp` | **0.1.1** | Universal Model Context Protocol adapter (official `mcp` SDK); stdio + Streamable HTTP + SSE; OAuth/Bearer/Env auth | `nucleusiq>=0.7.12`, `mcp>=1.28.1,<2` |
+| `nucleusiq` | **0.7.15** | Core framework; `WebSearchTool` including SerpApi; security floors; optional **`nucleusiq[http]`**, **`nucleusiq[mcp]`**. **Python ≥3.12** | — |
+| `nucleusiq-openai-compatible` | **0.1.1** | Self-hosted / BYOM Chat Completions (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI v1, …) | `nucleusiq>=0.7.13` |
+| `nucleusiq-openai` | **0.7.2** | OpenAI cloud (Chat Completions + Responses API); `openai<4.0`; `urllib3>=2.8.0` | `nucleusiq>=0.7.12` |
+| `nucleusiq-gemini` | **0.3.2** | Google Gemini provider; `urllib3>=2.8.0`, `pyasn1>=0.6.5` | `nucleusiq>=0.7.12` |
+| `nucleusiq-anthropic` | **0.2.3** | Claude Messages API (`anthropic` SDK); `anthropic<2` | `nucleusiq>=0.7.12`, `anthropic>=0.40,<2` |
+| `nucleusiq-groq` | **0.1.2** | Groq Chat Completions (`groq` SDK) | `nucleusiq>=0.7.12`, `groq>=1.2,<2` |
+| `nucleusiq-ollama` | **0.2.3** | Ollama native `/api/chat` (`ollama` SDK) | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
+| `nucleusiq-mcp` | **0.1.2** | Universal Model Context Protocol adapter (official `mcp` SDK); stdio + Streamable HTTP + SSE; OAuth/Bearer/Env auth | `nucleusiq>=0.7.12`, `mcp>=1.30.0,<2` |
 
 Install the core first, then add providers as needed.
 
