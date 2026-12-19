@@ -6,7 +6,7 @@ Release and project reference documents.
 
     `WebSearchTool(provider="serpapi")`, runtime security floors for `pip` installs, and **Python ≥3.12** on every package.
 
-    [→ Full v0.7.15 release notes](release-notes/v0.7.15.md) · [Web search](../python/nucleusiq/tools.md#web-search)
+    [→ Full v0.7.15 release notes](release-notes/v0.7.15.md) · [Web search](../python/nucleusiq/tools/overview.md#web-search)
 
 ## Release history
 

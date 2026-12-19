@@ -23,14 +23,14 @@ All notable changes to NucleusIQ are documented in the [CHANGELOG.md](https://gi
 
 ### Highlights
 
-- **SerpApi** — `provider="serpapi"` / `SERPAPI_API_KEY`. Stdlib HTTP, no new dependency. [Web search](../python/nucleusiq/tools.md#serpapi).
+- **SerpApi** — `provider="serpapi"` / `SERPAPI_API_KEY`. Stdlib HTTP, no new dependency. [Web search](../python/nucleusiq/tools/overview.md#serpapi).
 - **Security floors** — certifi, pyjwt, urllib3, mcp, pyasn1, filelock. Lockfile pins alone do not protect `pip` users.
 - **Python 3.12** — 3.10 is EOL (October 2026). Stay on v0.7.14 if you cannot move the interpreter yet.
 
 ### Documentation
 
 - **[v0.7.15 release notes](release-notes/v0.7.15.md)**
-- **[Web search](../python/nucleusiq/tools.md#web-search)** — backends including SerpApi
+- **[Web search](../python/nucleusiq/tools/overview.md#web-search)** — backends including SerpApi
 - **[Installation](../python/nucleusiq/install.md)** — current pins
 - Monorepo [CHANGELOG.md — 0.7.15](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0715--2026-12-19)
 

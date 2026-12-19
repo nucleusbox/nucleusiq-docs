@@ -273,7 +273,7 @@ except NucleusIQError as e:
 - [Context management](context-management.md) — Context window management for tool-heavy agents
 - [Execution modes](execution-modes.md) — Direct, Standard, Autonomous
 - [Prompts](prompts.md) — Prompt techniques and configuration
-- [Tools](tools.md) — `@tool` decorator, built-in tools, and provider native tools
+- [Tools](tools/overview.md) — `@tool` decorator, built-in tools, and provider native tools
 - [Memory](memory.md) — Conversation history strategies
 - [Providers](providers.md) — Provider matrix (OpenAI, Gemini, Anthropic, Groq, Ollama, …)
 - [Usage tracking](usage-tracking.md) — Token usage by purpose and origin

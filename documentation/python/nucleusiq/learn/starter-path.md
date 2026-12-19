@@ -9,7 +9,7 @@ A step-by-step learning sequence for new NucleusIQ users.
 
 ## 2. Add tools
 
-- [Tools overview](../tools.md) — Three ways to create tools
+- [Tools overview](../tools/overview.md) — Three ways to create tools
 - [`@tool` decorator](../tools/tool-decorator.md) — Create tools from plain functions (fastest path)
 - [Built-in file tools](../tools/built-in.md) — FileRead, FileSearch, FileWrite, and more
 

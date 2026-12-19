@@ -102,7 +102,7 @@ nav:
       - Extended thinking (Anthropic): python/nucleusiq/guides/extended-thinking.md
   - Tools:
     - python/nucleusiq/tools/index.md
-    - Overview: python/nucleusiq/tools.md
+    - Overview: python/nucleusiq/tools/overview.md
     - "@tool decorator": python/nucleusiq/tools/tool-decorator.md
     - Built-in: python/nucleusiq/tools/built-in.md
     - File tools: python/nucleusiq/tools/file-tools.md

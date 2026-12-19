@@ -105,4 +105,4 @@ result = await agent.execute(
 
 - [File tools deep dive](../tools/file-tools.md) — Tool constructors and features
 - [File handling guide](../guides/file-handling.md) — Attachment vs Tool decision guide
-- [Tools overview](../tools.md) — All tool types
+- [Tools overview](../tools/overview.md) — All tool types

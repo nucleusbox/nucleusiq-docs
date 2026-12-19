@@ -31,4 +31,20 @@ tools = [
 ]
 ```
 
-`WebSearchTool` is also exported from `nucleusiq.tools`. See [Web search](../tools.md#web-search) for `provider=`, the [SerpApi backend](../tools.md#serpapi), allowlists, and how it differs from provider-hosted search.
+`WebSearchTool` is also exported from `nucleusiq.tools`. See [Web search](overview.md#web-search) for `provider=`, the [SerpApi backend](overview.md#serpapi), allowlists, and how it differs from provider-hosted search.
+
+## Web search backends
+
+Default is DuckDuckGo (no API key). v0.7.15 adds SerpApi for Google organic results with an API key only — no Programmable Search Engine id.
+
+```python
+from nucleusiq.tools import WebSearchTool
+
+# Free default
+tools = [WebSearchTool()]
+
+# v0.7.15 — set SERPAPI_API_KEY, or pass api_key=
+tools = [WebSearchTool(provider="serpapi")]
+```
+
+Get a key at [serpapi.com/nucleusiq](https://serpapi.com/nucleusiq). Full backend table, env vars, and allowlists: [Web search](overview.md#web-search).

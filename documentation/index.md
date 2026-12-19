@@ -67,7 +67,7 @@ Choose your path based on where you are today:
 
 - **Start**: [Installation](python/nucleusiq/install.md) and [Quickstart](python/nucleusiq/quickstart.md)
 - **Understand**: [Overview](python/nucleusiq/overview.md) and [Core Concepts](python/nucleusiq/core-concepts/index.md)
-- **Scale**: [Execution Modes](python/nucleusiq/execution-modes.md), [Tools](python/nucleusiq/tools.md), [Memory](python/nucleusiq/memory.md), [Plugins](python/nucleusiq/plugins/overview.md)
+- **Scale**: [Execution Modes](python/nucleusiq/execution-modes.md), [Tools](python/nucleusiq/tools/overview.md), [Memory](python/nucleusiq/memory.md), [Plugins](python/nucleusiq/plugins/overview.md)
 - **Ship**: [Production Architecture](python/nucleusiq/core-concepts/production-architecture.md), [Structured Output](python/nucleusiq/structured-output.md), [Observability](python/nucleusiq/usage-tracking.md)
 
 ---
@@ -88,7 +88,7 @@ Choose your path based on where you are today:
     | **`nucleusiq-openai-compatible`** | **`0.1.1`** | `certifi` + `filelock` floors |
     | **`nucleusiq-groq`** / **`nucleusiq-ollama`** | **`0.1.2`** / **`0.2.3`** | Python ≥3.12 |
 
-    [Web search — SerpApi](python/nucleusiq/tools.md#serpapi){ .md-button .md-button--primary } · [Release notes — v0.7.15](reference/release-notes/v0.7.15.md){ .md-button } · [Install](python/nucleusiq/install.md){ .md-button }
+    [Web search — SerpApi](python/nucleusiq/tools/overview.md#serpapi){ .md-button .md-button--primary } · [Release notes — v0.7.15](reference/release-notes/v0.7.15.md){ .md-button } · [Install](python/nucleusiq/install.md){ .md-button }
 
     Previous line: [v0.7.14](reference/release-notes/v0.7.14.md) — Autonomous harness hardening.
 

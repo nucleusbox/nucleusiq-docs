@@ -198,7 +198,7 @@ Each provider can expose server-side tools:
 
 Native tools are accessed via provider-specific factories (`OpenAITool`, `GeminiTool`) and can be mixed with framework-level tools in the same agent.
 
-**Cross-provider local search (v0.7.14; SerpApi in v0.7.15):** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. Paid backends include `provider="serpapi"` (Google organic results, API key only). This is a local tool, not a hosted provider factory. See [Web search](tools.md#web-search).
+**Cross-provider local search (v0.7.14; SerpApi in v0.7.15):** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. Paid backends include `provider="serpapi"` (Google organic results, API key only). This is a local tool, not a hosted provider factory. See [Web search](tools/overview.md#web-search).
 
 ### Cross-provider tools via `nucleusiq-mcp`
 

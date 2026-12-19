@@ -396,7 +396,7 @@ agent = Agent(
 
 - **[MCP quickstart](../examples/mcp-quickstart.md)** — Copy-paste patterns: single-server, multi-server, decorator filters, graceful degradation, tracing.
 - **[Tool integration patterns](../tools/integration.md)** — How MCP coexists with `@tool`, built-in file tools, and provider-native tools.
-- **[Tools overview](../tools.md)** — All four ways to add tools (decorator, BaseTool, provider-native, MCP).
+- **[Tools overview](../tools/overview.md)** — All four ways to add tools (decorator, BaseTool, provider-native, MCP).
 - **[Providers](../providers.md)** — Portability table (MCP works with all of them).
 - **[Anthropic provider](anthropic-provider.md)** — Used as the LLM in the examples on this page.
 - **[Error handling](../core-concepts/error-handling.md)** — Where `MCPError` sits in the framework taxonomy.
