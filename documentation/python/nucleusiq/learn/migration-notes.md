@@ -4,20 +4,51 @@
 
 | Package | Version | Requires |
 |---------|---------|----------|
-| `nucleusiq` | **0.7.14** | — |
-| `nucleusiq-openai-compatible` | **0.1.0** | `nucleusiq>=0.7.13` |
-| `nucleusiq-openai` | **0.7.1** | `nucleusiq>=0.7.12` |
-| `nucleusiq-gemini` | **0.3.1** | `nucleusiq>=0.7.12` |
-| `nucleusiq-anthropic` | **0.2.2** | `nucleusiq>=0.7.12`, `anthropic>=0.40,<1` |
-| `nucleusiq-groq` | **0.1.1** | `nucleusiq>=0.7.12`, `groq>=1.2,<2` |
-| `nucleusiq-ollama` | **0.2.2** | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
-| `nucleusiq-mcp` | **0.1.1** | `nucleusiq>=0.7.12`, `mcp>=1.28.1,<2` |
+| `nucleusiq` | **0.7.15** | Python ≥3.12 |
+| `nucleusiq-openai-compatible` | **0.1.1** | `nucleusiq>=0.7.13`, Python ≥3.12 |
+| `nucleusiq-openai` | **0.7.2** | `nucleusiq>=0.7.12`, `openai>=1.0,<4.0` |
+| `nucleusiq-gemini` | **0.3.2** | `nucleusiq>=0.7.12` |
+| `nucleusiq-anthropic` | **0.2.3** | `nucleusiq>=0.7.12`, `anthropic>=0.40,<2` |
+| `nucleusiq-groq` | **0.1.2** | `nucleusiq>=0.7.12`, `groq>=1.2,<2` |
+| `nucleusiq-ollama` | **0.2.3** | `nucleusiq>=0.7.12`, `ollama>=0.5,<1` |
+| `nucleusiq-mcp` | **0.1.2** | `nucleusiq>=0.7.12`, `mcp>=1.30.0,<2` |
 
 ```bash
-pip install --upgrade "nucleusiq>=0.7.14"
+pip install --upgrade "nucleusiq>=0.7.15"
 pip install --upgrade nucleusiq-openai nucleusiq-gemini nucleusiq-anthropic nucleusiq-groq nucleusiq-ollama nucleusiq-mcp
 pip install nucleusiq-openai-compatible   # only if you need self-hosted / BYOM
 ```
+
+## From v0.7.14 to v0.7.15
+
+v0.7.15 is **backward compatible** for existing `Agent` code. `WebSearchTool()` is still DuckDuckGo. The breaking change is the interpreter: **Python 3.12+**. Stay on v0.7.14 if you cannot upgrade Python yet.
+
+### Packages
+
+- **`nucleusiq` 0.7.15** — `WebSearchTool(provider="serpapi")`; `[http]` extra floors `urllib3>=2.8.0`.
+- **`nucleusiq-openai` 0.7.2** — `openai<4.0`; `urllib3>=2.8.0`.
+- **`nucleusiq-anthropic` 0.2.3** — `anthropic<2` (constraint only; not an SDK 2.x migration).
+- **`nucleusiq-gemini` 0.3.2** — `urllib3>=2.8.0`, `pyasn1>=0.6.5`.
+- **`nucleusiq-openai-compatible` 0.1.1** — `certifi>=2026.10.18`; tokenizer extra `filelock>=4.3.0`.
+- **`nucleusiq-mcp` 0.1.2** — `mcp>=1.30.0`, `certifi>=2026.10.18`; `[oauth]` `pyjwt>=2.15.0`.
+- **`nucleusiq-groq` 0.1.2** / **`nucleusiq-ollama` 0.2.3** — Python ≥3.12.
+
+```bash
+pip install --upgrade "nucleusiq>=0.7.15"
+pip install --upgrade nucleusiq-openai nucleusiq-gemini nucleusiq-anthropic nucleusiq-groq nucleusiq-ollama nucleusiq-mcp nucleusiq-openai-compatible
+```
+
+### Highlights
+
+| Area | Change |
+|------|--------|
+| **SerpApi** | `WebSearchTool(provider="serpapi")` — Google organic results, `SERPAPI_API_KEY` or `api_key=`. No CSE id. |
+| **Security** | Runtime floors in published metadata. Upgrade the packages you install, not only core. |
+| **Python** | **≥3.12** on every package. 3.10 / 3.11 are no longer supported. |
+
+SerpApi usage: [Web search](../tools.md#serpapi).
+
+Upstream: **[CHANGELOG.md — 0.7.15](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0715--2026-12-19)**. [Release notes](../../../reference/release-notes/v0.7.15.md).
 
 ## From v0.7.13 to v0.7.14
 

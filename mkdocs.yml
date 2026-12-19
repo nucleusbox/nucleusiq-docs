@@ -133,7 +133,8 @@ nav:
   - Reference:
     - reference/index.md
     - Release notes:
-      - v0.7.14 (latest): reference/release-notes/v0.7.14.md
+      - v0.7.15 (latest): reference/release-notes/v0.7.15.md
+      - v0.7.14: reference/release-notes/v0.7.14.md
       - v0.7.13: reference/release-notes/v0.7.13.md
       - v0.7.12: reference/release-notes/v0.7.12.md
     - Changelog: reference/changelog.md

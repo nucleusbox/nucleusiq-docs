@@ -72,39 +72,34 @@ Choose your path based on where you are today:
 
 ---
 
-## What's new in v0.7.14 — Autonomous harness hardening ✨
+## What's new in v0.7.15 — SerpApi + security floors ✨
 
-!!! success "Named stops, enforced schemas, honest Critic, `WebSearchTool`"
+!!! success "SerpApi web search, patched dependencies, Python 3.12"
 
-    **v0.7.14** hardens the Agent harness so Autonomous (and Standard) runs **terminate for a reason**, cannot loop on compaction or recall, **enforce `response_format`**, and give the Critic the **same evidence the generator saw** (or say the view is incomplete). `Task.resources` is classified and reconciled. COMPLEX children inherit the parent window and share evidence. Core ships **`WebSearchTool`** (DuckDuckGo by default). The [release notes](reference/release-notes/v0.7.14.md) walk every harness change.
+    **v0.7.15** adds **`WebSearchTool(provider="serpapi")`** — Google organic results with an API key only, no Programmable Search Engine id. It is also a coordinated **security release**: runtime floors in published packages so `pip install` resolves patched `certifi`, `pyjwt`, `urllib3`, `mcp`, `pyasn1`, and `filelock`. Every package now requires **Python ≥3.12**.
 
     | Package | Version | Notes |
     |---------|---------|-------|
-    | **`nucleusiq`** | **`0.7.14`** | `termination_reason`, `diagnostics`, structured-output contract, coverage, `WebSearchTool` |
-    | **`nucleusiq-ollama`** | **`0.2.2`** | Tool-loop `arguments` as a mapping |
-    | **`nucleusiq-anthropic`** | **`0.2.2`** | Nested structured-output objects accepted by Claude |
-    | **`nucleusiq-openai-compatible`** | **`0.1.0`** | Unchanged — still the BYOM adapter |
-    | **`nucleusiq-openai`** | **`0.7.1`** | Unchanged |
+    | **`nucleusiq`** | **`0.7.15`** | SerpApi backend; `[http]` `urllib3>=2.8.0` |
+    | **`nucleusiq-openai`** | **`0.7.2`** | `openai<4.0`; `urllib3>=2.8.0` |
+    | **`nucleusiq-anthropic`** | **`0.2.3`** | `anthropic<2` |
+    | **`nucleusiq-gemini`** | **`0.3.2`** | `urllib3` / `pyasn1` floors |
+    | **`nucleusiq-mcp`** | **`0.1.2`** | `mcp>=1.30.0`; `[oauth]` `pyjwt>=2.15.0` |
+    | **`nucleusiq-openai-compatible`** | **`0.1.1`** | `certifi` + `filelock` floors |
+    | **`nucleusiq-groq`** / **`nucleusiq-ollama`** | **`0.1.2`** / **`0.2.3`** | Python ≥3.12 |
 
-    [Autonomous mode guide](python/nucleusiq/guides/autonomous-mode.md){ .md-button .md-button--primary } · [Release notes — v0.7.14](reference/release-notes/v0.7.14.md){ .md-button } · [Example](python/nucleusiq/examples/autonomous-workflow.md){ .md-button }
+    [Web search — SerpApi](python/nucleusiq/tools.md#serpapi){ .md-button .md-button--primary } · [Release notes — v0.7.15](reference/release-notes/v0.7.15.md){ .md-button } · [Install](python/nucleusiq/install.md){ .md-button }
 
-    Previous line: [v0.7.13](reference/release-notes/v0.7.13.md) — OpenAI-compatible provider.
+    Previous line: [v0.7.14](reference/release-notes/v0.7.14.md) — Autonomous harness hardening.
 
 ```python
-from nucleusiq.agents.task import Task
+from nucleusiq.tools import WebSearchTool
 
-result = await agent.execute(
-    Task(
-        id="inv-1",
-        objective="Extract vendor and total from every invoice.",
-        resources=["invoices/acme.pdf", "invoices/globex.pdf"],
-    )
-)
-print(result.termination_reason, result.schema_valid, result.parsed)
-print(result.diagnostics.explain())
+# DuckDuckGo remains the default (no key). SerpApi needs SERPAPI_API_KEY.
+tools = [WebSearchTool(provider="serpapi")]
 ```
 
-`result.output` is still the raw text. Self-hosted / BYOM is unchanged: [OpenAI-compatible provider](python/nucleusiq/guides/openai-compatible-provider.md) (`nucleusiq>=0.7.13`).
+Requires **Python 3.12+**. Self-hosted / BYOM: [OpenAI-compatible provider](python/nucleusiq/guides/openai-compatible-provider.md) (`nucleusiq>=0.7.13`).
 
 ## What was new in v0.7.12 — coordinated stable release
 
@@ -264,7 +259,7 @@ print(result.diagnostics.explain())
 - **AgentResult response contract** — typed, immutable Pydantic model
 - **Gemini tool-calling fixes** — `$ref`/`$defs` inlining
 
-Current packages (all 🟢 Stable as of **v0.7.14** / 2026-09-19): `nucleusiq` **0.7.14**, `nucleusiq-openai-compatible` **0.1.0**, `nucleusiq-openai` **0.7.1**, `nucleusiq-gemini` **0.3.1**, `nucleusiq-anthropic` **0.2.2**, `nucleusiq-groq` **0.1.1**, `nucleusiq-ollama` **0.2.2**, `nucleusiq-mcp` **0.1.1**. OpenAI-compatible still floors on `nucleusiq>=0.7.13`; the others stay on `>=0.7.12`.
+Current packages (all 🟢 Stable as of **v0.7.15** / 2026-12-19): `nucleusiq` **0.7.15**, `nucleusiq-openai-compatible` **0.1.1**, `nucleusiq-openai` **0.7.2**, `nucleusiq-gemini` **0.3.2**, `nucleusiq-anthropic` **0.2.3**, `nucleusiq-groq` **0.1.2**, `nucleusiq-ollama` **0.2.3**, `nucleusiq-mcp` **0.1.2**. Every package requires **Python ≥3.12**. OpenAI-compatible still floors on `nucleusiq>=0.7.13`; the others stay on `>=0.7.12`.
 
 See the [full changelog](reference/changelog.md).
 

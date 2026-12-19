@@ -22,11 +22,11 @@ Detailed practical examples for common NucleusIQ workflows.
 
 ## Provider examples
 
-- [OpenAI-compatible quickstart](openai-compatible-quickstart.md) — Self-hosted vLLM / SGLang / llama.cpp / LM Studio / Azure OpenAI **v1** (**`nucleusiq-openai-compatible` 0.1.0**, **`nucleusiq>=0.7.13`**)
+- [OpenAI-compatible quickstart](openai-compatible-quickstart.md) — Self-hosted vLLM / SGLang / llama.cpp / LM Studio / Azure OpenAI **v1** (**`nucleusiq-openai-compatible` 0.1.1**, **`nucleusiq>=0.7.13`**)
 - [Gemini quickstart](gemini-quickstart.md) — Google Gemini with all three execution modes
-- [Anthropic quickstart](anthropic-quickstart.md) — Claude DIRECT / STANDARD / AUTONOMOUS (**`nucleusiq-anthropic` 0.2.2**, **`nucleusiq>=0.7.12`**)
-- [Groq quickstart](groq-quickstart.md) — Groq DIRECT / STANDARD / AUTONOMOUS (**`nucleusiq-groq` 0.1.1**, **`nucleusiq>=0.7.12`**)
-- [Ollama quickstart](ollama-quickstart.md) — Native Ollama DIRECT / STANDARD (**`nucleusiq-ollama` 0.2.2**, **`nucleusiq>=0.7.12`**)
+- [Anthropic quickstart](anthropic-quickstart.md) — Claude DIRECT / STANDARD / AUTONOMOUS (**`nucleusiq-anthropic` 0.2.3**, **`nucleusiq>=0.7.12`**)
+- [Groq quickstart](groq-quickstart.md) — Groq DIRECT / STANDARD / AUTONOMOUS (**`nucleusiq-groq` 0.1.2**, **`nucleusiq>=0.7.12`**)
+- [Ollama quickstart](ollama-quickstart.md) — Native Ollama DIRECT / STANDARD (**`nucleusiq-ollama` 0.2.3**, **`nucleusiq>=0.7.12`**)
 - [OpenAI-compatible provider](../guides/openai-compatible-provider.md) — Engines, auth, `validate()`, structured-output policy
 - [Anthropic provider guide](../guides/anthropic-provider.md) — Phase B native tools, prompt caching, extended thinking
 - [Groq provider guide](../guides/groq-provider.md) — **429** / **`Retry-After`**, **`strict_model_capabilities`**, repo scripts
@@ -34,7 +34,7 @@ Detailed practical examples for common NucleusIQ workflows.
 
 ## Tool adapter examples
 
-- [MCP quickstart](mcp-quickstart.md) — Universal **Model Context Protocol** adapter across **every** provider (**`nucleusiq-mcp` 0.1.1**, **`nucleusiq>=0.7.12`**): stdio, HTTP + Bearer, multi-server, filter/rename, graceful degradation, source tracing, plugin guardrails
+- [MCP quickstart](mcp-quickstart.md) — Universal **Model Context Protocol** adapter across **every** provider (**`nucleusiq-mcp` 0.1.2**, **`nucleusiq>=0.7.12`**): stdio, HTTP + Bearer, multi-server, filter/rename, graceful degradation, source tracing, plugin guardrails
 - [MCP integration guide](../guides/mcp-integration.md) — Transports, auth strategies, filtering, `ping()`, comparison vs OpenAI server-side MCP
 
 !!! tip "Which page for self-hosted / BYOM?"

@@ -2,6 +2,38 @@
 
 All notable changes to NucleusIQ are documented in the [CHANGELOG.md](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md) in the repository root.
 
+## v0.7.15 — SerpApi + security floors (2026-12-19)
+
+!!! success "Google search via SerpApi, patched installs, Python 3.12"
+
+    `WebSearchTool(provider="serpapi")` returns Google organic results with an API key only. Runtime security floors ship in published metadata so `pip install` gets patched dependencies. Every package requires **Python ≥3.12**. See the [v0.7.15 release notes](release-notes/v0.7.15.md).
+
+### Packages
+
+| Package | Version | What's new |
+|---------|---------|-----------|
+| `nucleusiq` | **0.7.15** | `WebSearchTool(provider="serpapi")`; `[http]` extra `urllib3>=2.8.0` |
+| `nucleusiq-openai` | **0.7.2** | `openai>=1.0,<4.0`; `urllib3>=2.8.0` |
+| `nucleusiq-anthropic` | **0.2.3** | `anthropic>=0.40,<2` |
+| `nucleusiq-gemini` | **0.3.2** | `urllib3>=2.8.0`, `pyasn1>=0.6.5` |
+| `nucleusiq-groq` | **0.1.2** | Python ≥3.12 |
+| `nucleusiq-ollama` | **0.2.3** | Python ≥3.12 |
+| `nucleusiq-openai-compatible` | **0.1.1** | `certifi>=2026.10.18`; `[tokenizer]` `filelock>=4.3.0` |
+| `nucleusiq-mcp` | **0.1.2** | `mcp>=1.30.0`, `certifi>=2026.10.18`; `[oauth]` `pyjwt>=2.15.0` |
+
+### Highlights
+
+- **SerpApi** — `provider="serpapi"` / `SERPAPI_API_KEY`. Stdlib HTTP, no new dependency. [Web search](../python/nucleusiq/tools.md#serpapi).
+- **Security floors** — certifi, pyjwt, urllib3, mcp, pyasn1, filelock. Lockfile pins alone do not protect `pip` users.
+- **Python 3.12** — 3.10 is EOL (October 2026). Stay on v0.7.14 if you cannot move the interpreter yet.
+
+### Documentation
+
+- **[v0.7.15 release notes](release-notes/v0.7.15.md)**
+- **[Web search](../python/nucleusiq/tools.md#web-search)** — backends including SerpApi
+- **[Installation](../python/nucleusiq/install.md)** — current pins
+- Monorepo [CHANGELOG.md — 0.7.15](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md#0715--2026-12-19)
+
 ## v0.7.14 — Autonomous harness hardening (2026-09-19)
 
 !!! success "Bounded, diagnosable Autonomous runs"

@@ -1,10 +1,10 @@
 # MCP integration (Model Context Protocol)
 
-!!! success "🟢 Stable — `nucleusiq-mcp` 0.1.1 (v0.7.13)"
+!!! success "🟢 Stable — `nucleusiq-mcp` 0.1.2 (v0.7.15)"
 
-    **`nucleusiq-mcp` 0.1.1** is the same Phase 0–3 surface as `0.1.0`, with the security floor raised to **`mcp>=1.28.1`** (session auth, task isolation, WebSocket Host/Origin). It is a **universal Model Context Protocol** adapter built on the **official `mcp` SDK** that turns any MCP server (GitHub, Slack, Postgres, Stripe, your own) into native NucleusIQ tools.
+    **`nucleusiq-mcp` 0.1.2** is the same Phase 0–3 surface as `0.1.0`, with security floors **`mcp>=1.30.0`**, **`certifi>=2026.10.18`**, and **`pyjwt>=2.15.0`** on the `[oauth]` extra. It is a **universal Model Context Protocol** adapter built on the **official `mcp` SDK** that turns any MCP server (GitHub, Slack, Postgres, Stripe, your own) into native NucleusIQ tools.
 
-    - **Requires** **`nucleusiq>=0.7.12`** and **`mcp>=1.28.1,<2`**.
+    - **Requires** **`nucleusiq>=0.7.12`**, **Python ≥3.12**, and **`mcp>=1.30.0,<2`**.
     - **235 unit tests (98.68% coverage) + 13 live integration tests** across all three transports.
     - **API is stable** for the 0.1.x line — feature-additive changes only; breaking changes will go through a `0.2.0` major.
 
@@ -54,7 +54,7 @@ NucleusIQ's universal adapter turns each MCP **tool** into a `BaseTool`, so your
 
 ### Prerequisites
 
-1. **Python** **`>=3.10`** with `nucleusiq>=0.7.12`.
+1. **Python** **`>=3.12`** with `nucleusiq>=0.7.12`.
 2. **Node.js + `npx`** if you're connecting to **stdio** servers that ship as `@modelcontextprotocol/...` npm packages (most reference servers do).
 3. The MCP server itself (a local command, a URL, or a token).
 
@@ -65,7 +65,7 @@ NucleusIQ's universal adapter turns each MCP **tool** into a `BaseTool`, so your
 pip install "nucleusiq[mcp]" nucleusiq-anthropic     # or any provider
 
 # Or pin the adapter directly
-pip install "nucleusiq>=0.7.12" "nucleusiq-mcp>=0.1.0,<0.2"
+pip install "nucleusiq>=0.7.15" "nucleusiq-mcp>=0.1.2,<0.2"
 ```
 
 ### Quick start

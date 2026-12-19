@@ -4,7 +4,7 @@ This quickstart takes you from setup to a fully functional agent in a few minute
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.12+
 - An API key or credentials for cloud providers — **not required** for **local Ollama** (daemon only)
 - [Install](install.md) NucleusIQ and a provider package
 
@@ -130,7 +130,7 @@ Set `GEMINI_API_KEY` in your environment or `.env` file.
 
 ## With Groq
 
-**`nucleusiq-groq` 0.1.1** on **`nucleusiq>=0.7.12`**. Uses Groq’s official **`groq`** SDK; pass **`async_mode=True`** on **`BaseGroq`**. Calling **`await agent.initialize()`** before **`execute()`** matches the runnable scripts in the monorepo. See also **[Groq quickstart](examples/groq-quickstart.md)** and **[Groq provider guide](guides/groq-provider.md)**.
+**`nucleusiq-groq` 0.1.2** on **`nucleusiq>=0.7.12`**. Uses Groq’s official **`groq`** SDK; pass **`async_mode=True`** on **`BaseGroq`**. Calling **`await agent.initialize()`** before **`execute()`** matches the runnable scripts in the monorepo. See also **[Groq quickstart](examples/groq-quickstart.md)** and **[Groq provider guide](guides/groq-provider.md)**.
 
 ```python
 import asyncio
@@ -174,7 +174,7 @@ Set **`GROQ_API_KEY`** in your environment or `.env` file. Full scope, **429** /
 
 !!! success "Stable provider"
 
-    **`nucleusiq-anthropic` 0.2.2** — Phase B complete. Requires **`nucleusiq>=0.7.12`**, **`anthropic>=0.40,<1`**. Set **`ANTHROPIC_API_KEY`**; optional **`ANTHROPIC_MODEL`** if the default id is not enabled for your org.
+    **`nucleusiq-anthropic` 0.2.3** — Phase B complete. Requires **`nucleusiq>=0.7.12`**, **Python ≥3.12**, **`anthropic>=0.40,<2`**. Set **`ANTHROPIC_API_KEY`**; optional **`ANTHROPIC_MODEL`** if the default id is not enabled for your org.
 
 Uses **`BaseAnthropic`** + **`async_mode=True`**, framework **`LLMParams`** on **`AgentConfig`** for sampling, and **`await agent.initialize()`** before **`execute()`**, matching the monorepo scripts. More patterns: **[Anthropic quickstart](examples/anthropic-quickstart.md)** and **[Anthropic provider](guides/anthropic-provider.md)**.
 
@@ -223,7 +223,7 @@ asyncio.run(main())
 
 !!! success "Stable provider"
 
-    **`nucleusiq-ollama` 0.2.2** — native `/api/chat`. Requires **`nucleusiq>=0.7.12`**. Run an **Ollama** daemon locally or point **`OLLAMA_HOST`** at a reachable API: `ollama pull <model>` first. For Ollama's OpenAI `/v1` shim, use [OpenAI-compatible](guides/openai-compatible-provider.md) instead.
+    **`nucleusiq-ollama` 0.2.3** — native `/api/chat`. Requires **`nucleusiq>=0.7.12`** and **Python ≥3.12**. Run an **Ollama** daemon locally or point **`OLLAMA_HOST`** at a reachable API: `ollama pull <model>` first. For Ollama's OpenAI `/v1` shim, use [OpenAI-compatible](guides/openai-compatible-provider.md) instead.
 
 Uses **`BaseOllama`** + **`async_mode=True`** and **`await agent.initialize()`** like the monorepo scripts. More patterns: **[Ollama quickstart](examples/ollama-quickstart.md)** and **[Ollama provider](guides/ollama-provider.md)**.
 

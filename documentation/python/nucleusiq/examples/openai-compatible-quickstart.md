@@ -2,14 +2,14 @@
 
 Run the same NucleusIQ `Agent` against **vLLM**, **SGLang**, **llama.cpp**, **LM Studio**, or any Chat Completions server.
 
-**Requirements:** **`nucleusiq>=0.7.13`**, **`nucleusiq-openai-compatible` 0.1.0**. Full reference: [OpenAI-compatible provider](../guides/openai-compatible-provider.md).
+**Requirements:** **`nucleusiq>=0.7.13`**, **Python ≥3.12**, **`nucleusiq-openai-compatible` 0.1.1**. Full reference: [OpenAI-compatible provider](../guides/openai-compatible-provider.md).
 
 *Always pass `prompt=ZeroShotPrompt().configure(...)`. Always execute a `Task` or a dict with `id` and `objective`. Read `result.output`.*
 
 ## Setup
 
 ```bash
-pip install "nucleusiq>=0.7.13" nucleusiq-openai-compatible
+pip install "nucleusiq>=0.7.15" nucleusiq-openai-compatible
 
 export OPENAI_COMPATIBLE_BASE_URL="http://127.0.0.1:8000/v1"
 export OPENAI_COMPATIBLE_MODEL="gemma-4-27b-it"
