@@ -2,14 +2,15 @@
 
 Release and project reference documents.
 
-!!! success "v0.7.15 — SerpApi + security floors (2026-12-19)"
+!!! success "v0.7.16 — Azure / Foundry + WebSearchProvider (2026-12-31)"
 
-    `WebSearchTool(provider="serpapi")`, runtime security floors for `pip` installs, and **Python ≥3.12** on every package.
+    Azure OpenAI / Foundry v1 Chat Completions, optional Entra ID via `[azure]`, and `WebSearchProvider` in docs and examples.
 
-    [→ Full v0.7.15 release notes](release-notes/v0.7.15.md) · [Web search](../python/nucleusiq/tools/overview.md#web-search)
+    [→ Full v0.7.16 release notes](release-notes/v0.7.16.md) · [Azure / Foundry](../python/nucleusiq/guides/openai-compatible-provider.md#azure-openai-and-foundry)
 
 ## Release history
 
+- **[v0.7.16](release-notes/v0.7.16.md)** — Azure / Foundry; optional Entra extra; `WebSearchProvider`
 - **[v0.7.15](release-notes/v0.7.15.md)** — SerpApi web search; security floors; Python 3.12
 - **[v0.7.14](release-notes/v0.7.14.md)** — Autonomous harness hardening; `WebSearchTool`; Ollama / Anthropic patches
 - **[v0.7.13](release-notes/v0.7.13.md)** — OpenAI-compatible provider; declared `PROVIDER_NAME`; Dependabot cleared

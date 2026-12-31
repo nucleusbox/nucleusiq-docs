@@ -2,6 +2,40 @@
 
 All notable changes to NucleusIQ are documented in the [CHANGELOG.md](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md) in the repository root.
 
+## v0.7.16 — Azure / Foundry + WebSearchProvider (2026-12-31)
+
+!!! success "Azure OpenAI / Foundry Chat Completions, optional Entra ID"
+
+    `nucleusiq-openai-compatible` **0.2.0** runs Azure / Foundry on the v1 Chat Completions URL. API key works on the base install. Entra ID needs `[azure]`. Core **0.7.16** prefers `WebSearchProvider`. See the [v0.7.16 release notes](release-notes/v0.7.16.md).
+
+### Packages
+
+| Package | Version | What's new |
+|---------|---------|-----------|
+| `nucleusiq` | **0.7.16** | `WebSearchProvider` in docs and examples; strings still accepted |
+| `nucleusiq-openai-compatible` | **0.2.0** | Azure / Foundry v1; optional `[azure]` extra for Entra ID |
+| `nucleusiq-openai` | **0.7.2** | Unchanged |
+| `nucleusiq-anthropic` | **0.2.3** | Unchanged |
+| `nucleusiq-gemini` | **0.3.2** | Unchanged |
+| `nucleusiq-groq` | **0.1.2** | Unchanged |
+| `nucleusiq-ollama` | **0.2.3** | Unchanged |
+| `nucleusiq-mcp` | **0.1.2** | Unchanged |
+
+### Highlights
+
+- **Azure API key** — `api_key=` on the base install. No Azure packages.
+- **Entra ID** — `api_key=entra_token_provider()` after `pip install 'nucleusiq-openai-compatible[azure]'`.
+- **Web search** — local `WebSearchTool(provider=WebSearchProvider.SERPAPI)` on Azure and vLLM. Hosted Foundry `web_search` is Responses API and is not called here.
+- **`WebSearchProvider`** — preferred enum; strings remain for compatibility.
+
+### Documentation
+
+- **[v0.7.16 release notes](release-notes/v0.7.16.md)**
+- **[OpenAI-compatible provider](../python/nucleusiq/guides/openai-compatible-provider.md)** — Azure / Foundry and Entra setup
+- **[Web search](../python/nucleusiq/tools/overview.md#web-search)**
+- **[Installation](../python/nucleusiq/install.md)** — current pins
+- Monorepo [CHANGELOG.md](https://github.com/nucleusbox/NucleusIQ/blob/main/CHANGELOG.md)
+
 ## v0.7.15 — SerpApi + security floors (2026-12-19)
 
 !!! success "Google search via SerpApi, patched installs, Python 3.12"

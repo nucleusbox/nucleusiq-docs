@@ -45,10 +45,12 @@ See the full [`@tool` decorator guide](tool-decorator.md) for all forms, type ma
 
 ## Web search {#web-search}
 
-*New in v0.7.14. SerpApi backend added in v0.7.15.* `WebSearchTool` is a first-class core tool. Default backend is **DuckDuckGo** (no API key; `ddgs` is a core dependency). Results are title / URL / snippet only — no page fetch. Public `http(s)` URLs only (blocks `javascript:`, `file:`, localhost, private IPs).
+*New in v0.7.14. SerpApi backend added in v0.7.15. v0.7.16 docs prefer `WebSearchProvider`.* `WebSearchTool` is a first-class core tool. Default backend is **DuckDuckGo** (no API key; `ddgs` is a core dependency). Results are title / URL / snippet only — no page fetch. Public `http(s)` URLs only (blocks `javascript:`, `file:`, localhost, private IPs).
+
+Prefer `WebSearchProvider` for built-in engines so a typo cannot select the wrong backend. String names still work for backward compatibility and custom adapters.
 
 ```python
-from nucleusiq.tools import WebSearchTool
+from nucleusiq.tools import WebSearchProvider, WebSearchTool
 # also: from nucleusiq.tools.builtin import WebSearchTool
 
 # Free, no key
@@ -58,31 +60,33 @@ tools = [WebSearchTool()]
 tools = [WebSearchTool(allowed_domains=["docs.python.org", "peps.python.org"])]
 
 # Paid / official engines
-# WebSearchTool(provider="google", api_key="...", search_engine_id="...")
-# WebSearchTool(provider="brave", api_key="...")
-# WebSearchTool(provider="tavily", api_key="...")
-# WebSearchTool(provider="serper", api_key="...")
-# WebSearchTool(provider="serpapi", api_key="...")   # v0.7.15 — Google results, API key only
-# WebSearchTool(provider="bing")  # free Bing index via ddgs; Microsoft retired the official API
+# WebSearchTool(provider=WebSearchProvider.GOOGLE, api_key="...", search_engine_id="...")
+# WebSearchTool(provider=WebSearchProvider.BRAVE, api_key="...")
+# WebSearchTool(provider=WebSearchProvider.TAVILY, api_key="...")
+# WebSearchTool(provider=WebSearchProvider.SERPER, api_key="...")
+# WebSearchTool(provider=WebSearchProvider.SERPAPI, api_key="...")  # Google results, API key only
+# WebSearchTool(provider=WebSearchProvider.BING)  # free Bing index via ddgs
 ```
 
 The model calls `web_search` with `query` (and optional `max_results`). Constructor-only `allowed_domains` / `blocked_domains` filter hostnames. Custom adapters register with `WebSearchBackendFactory.register`.
 
-This is a **local** tool (`executed_by="local"`). Provider-hosted search (OpenAI `OpenAITool.web_search()`, Anthropic `AnthropicTool.web_search()`, Gemini `GeminiTool.google_search()`) is separate — see [Native server tools](../guides/native-server-tools.md).
+This is a **local** tool (`executed_by="local"`). It works on every provider, including Azure / Foundry and vLLM. Provider-hosted search (OpenAI `OpenAITool.web_search()`, Anthropic `AnthropicTool.web_search()`, Gemini `GeminiTool.google_search()`) is separate — see [Native server tools](../guides/native-server-tools.md). Azure / Foundry hosted `web_search` needs the Responses API; `nucleusiq-openai-compatible` stays on Chat Completions and uses this local tool instead.
+
+DuckDuckGo can fail on some networks with a bot challenge. If `WebSearchTool()` returns no results, use `WebSearchProvider.BING` (still no key) or a paid backend.
 
 ### Backends
 
 | `provider=` | Engine | Credentials | Notes |
 |-------------|--------|-------------|-------|
-| *(default)* / `"duckduckgo"` | DuckDuckGo via `ddgs` | none | Free. Default. |
-| `"bing"` | Bing index via `ddgs` | none | Free. Official Bing Web Search API was retired in 2025. |
-| `"google"` | Google Programmable Search | `api_key` + `search_engine_id`, or `GOOGLE_API_KEY` / `GOOGLE_CSE_API_KEY` + `GOOGLE_CSE_ID` | Official Google CSE. |
-| `"brave"` | Brave Search | `api_key` or `BRAVE_API_KEY` | |
-| `"tavily"` | Tavily | `api_key` or `TAVILY_API_KEY` | |
-| `"serper"` | Serper (Google) | `api_key` or `SERPER_API_KEY` | Google results, API key only. |
-| `"serpapi"` | SerpApi (Google organic) | `api_key` or `SERPAPI_API_KEY` | **v0.7.15.** Google results, API key only — no CSE id. |
+| *(default)* / `WebSearchProvider.DUCKDUCKGO` | DuckDuckGo via `ddgs` | none | Free. Default. Some networks challenge the scraper. |
+| `WebSearchProvider.BING` | Bing index via `ddgs` | none | Free. Official Bing Web Search API was retired in 2025. |
+| `WebSearchProvider.GOOGLE` | Google Programmable Search | `api_key` + `search_engine_id`, or `GOOGLE_API_KEY` / `GOOGLE_CSE_API_KEY` + `GOOGLE_CSE_ID` | Official Google CSE. |
+| `WebSearchProvider.BRAVE` | Brave Search | `api_key` or `BRAVE_API_KEY` | |
+| `WebSearchProvider.TAVILY` | Tavily | `api_key` or `TAVILY_API_KEY` | |
+| `WebSearchProvider.SERPER` | Serper (`serper.dev`) | `api_key` or `SERPER_API_KEY` | Google results, API key only. **Not** SerpApi. |
+| `WebSearchProvider.SERPAPI` | SerpApi (`serpapi.com`) | `api_key` or `SERPAPI_API_KEY` | **v0.7.15.** Google organic results, API key only — no CSE id. **Not** Serper. |
 
-Paid adapters use stdlib HTTP. No extra package is required.
+Paid adapters use stdlib HTTP. No extra package is required. Serper and SerpApi are different companies. Their keys are not interchangeable: a SerpApi key in `SERPER_API_KEY` returns `403 Unauthorized`.
 
 ### SerpApi {#serpapi}
 
@@ -92,15 +96,15 @@ Paid adapters use stdlib HTTP. No extra package is required.
 from nucleusiq.agents import Agent
 from nucleusiq.agents.config import AgentConfig, ExecutionMode
 from nucleusiq.prompts.zero_shot import ZeroShotPrompt
-from nucleusiq.tools import WebSearchTool
+from nucleusiq.tools import WebSearchProvider, WebSearchTool
 from nucleusiq_openai import BaseOpenAI
 
 # Prefer the environment so the key never lands in source:
 #   export SERPAPI_API_KEY=...
 # NucleusIQ also loads a project-root .env automatically.
-tools = [WebSearchTool(provider="serpapi")]
+tools = [WebSearchTool(provider=WebSearchProvider.SERPAPI)]
 # Or pass the key explicitly:
-# tools = [WebSearchTool(provider="serpapi", api_key="...")]
+# tools = [WebSearchTool(provider=WebSearchProvider.SERPAPI, api_key="...")]
 
 agent = Agent(
     name="researcher",
@@ -119,7 +123,7 @@ agent = Agent(
 - A search that ran but matched nothing returns an empty list (not an error).
 - Combine with `allowed_domains` / `blocked_domains` the same way as every other backend.
 
-`provider="google"` is still the official CSE path when you already have a search-engine id. `provider="serper"` is the other Google-without-CSE option.
+`WebSearchProvider.GOOGLE` is still the official CSE path when you already have a search-engine id. `WebSearchProvider.SERPER` is the other Google-without-CSE option. Do not put a SerpApi key in `SERPER_API_KEY`.
 
 ## Built-in file tools
 

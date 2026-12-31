@@ -22,7 +22,7 @@ Detailed practical examples for common NucleusIQ workflows.
 
 ## Provider examples
 
-- [OpenAI-compatible quickstart](openai-compatible-quickstart.md) — Self-hosted vLLM / SGLang / llama.cpp / LM Studio / Azure OpenAI **v1** (**`nucleusiq-openai-compatible` 0.1.1**, **`nucleusiq>=0.7.13`**)
+- [OpenAI-compatible quickstart](openai-compatible-quickstart.md) — Self-hosted vLLM / SGLang / llama.cpp / LM Studio / Azure OpenAI and Foundry **v1** (**`nucleusiq-openai-compatible` 0.2.0**, **`nucleusiq>=0.7.13`**)
 - [Gemini quickstart](gemini-quickstart.md) — Google Gemini with all three execution modes
 - [Anthropic quickstart](anthropic-quickstart.md) — Claude DIRECT / STANDARD / AUTONOMOUS (**`nucleusiq-anthropic` 0.2.3**, **`nucleusiq>=0.7.12`**)
 - [Groq quickstart](groq-quickstart.md) — Groq DIRECT / STANDARD / AUTONOMOUS (**`nucleusiq-groq` 0.1.2**, **`nucleusiq>=0.7.12`**)
@@ -39,7 +39,7 @@ Detailed practical examples for common NucleusIQ workflows.
 
 !!! tip "Which page for self-hosted / BYOM?"
 
-    Start with **[OpenAI-compatible quickstart](openai-compatible-quickstart.md)**; use **[OpenAI-compatible provider](../guides/openai-compatible-provider.md)** for engines, auth, `validate()`, and Azure OpenAI v1 limits.
+    Start with **[OpenAI-compatible quickstart](openai-compatible-quickstart.md)**; use **[OpenAI-compatible provider](../guides/openai-compatible-provider.md)** for engines, auth, `validate()`, Azure / Foundry, and Entra ID.
 
 !!! tip "Which page for Anthropic (Claude)?"
 

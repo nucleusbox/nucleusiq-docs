@@ -4,8 +4,8 @@
 
 | Package | Version | Requires |
 |---------|---------|----------|
-| `nucleusiq` | **0.7.15** | Python ≥3.12 |
-| `nucleusiq-openai-compatible` | **0.1.1** | `nucleusiq>=0.7.13`, Python ≥3.12 |
+| `nucleusiq` | **0.7.16** | Python ≥3.12 |
+| `nucleusiq-openai-compatible` | **0.2.0** | `nucleusiq>=0.7.13`, Python ≥3.12 |
 | `nucleusiq-openai` | **0.7.2** | `nucleusiq>=0.7.12`, `openai>=1.0,<4.0` |
 | `nucleusiq-gemini` | **0.3.2** | `nucleusiq>=0.7.12` |
 | `nucleusiq-anthropic` | **0.2.3** | `nucleusiq>=0.7.12`, `anthropic>=0.40,<2` |
@@ -14,10 +14,39 @@
 | `nucleusiq-mcp` | **0.1.2** | `nucleusiq>=0.7.12`, `mcp>=1.30.0,<2` |
 
 ```bash
-pip install --upgrade "nucleusiq>=0.7.15"
+pip install --upgrade "nucleusiq>=0.7.16"
 pip install --upgrade nucleusiq-openai nucleusiq-gemini nucleusiq-anthropic nucleusiq-groq nucleusiq-ollama nucleusiq-mcp
-pip install nucleusiq-openai-compatible   # only if you need self-hosted / BYOM
+pip install "nucleusiq-openai-compatible>=0.2.0"   # only if you need self-hosted / Azure / Foundry
 ```
+
+## From v0.7.15 to v0.7.16
+
+v0.7.16 is **backward compatible** for existing `Agent` code. `WebSearchTool()` is still DuckDuckGo. String `provider="serpapi"` still works. Prefer `WebSearchProvider`.
+
+### Packages
+
+- **`nucleusiq` 0.7.16** — docs and examples prefer `WebSearchProvider`.
+- **`nucleusiq-openai-compatible` 0.2.0** — Azure / Foundry v1 Chat Completions; optional `[azure]` extra for Entra ID.
+
+```bash
+pip install --upgrade "nucleusiq>=0.7.16"
+pip install --upgrade "nucleusiq-openai-compatible>=0.2.0"
+# Entra ID only:
+# pip install --upgrade "nucleusiq-openai-compatible[azure]"
+```
+
+### Highlights
+
+| Area | Change |
+|------|--------|
+| **Azure API key** | Pass `base_url=`, `model=` (deployment name), `api_key=`. No extra. |
+| **Entra ID** | `entra_token_provider()` after installing `[azure]`. Role: Cognitive Services OpenAI User or Foundry User. |
+| **Web search** | Use local `WebSearchTool` on Azure and vLLM. Hosted Foundry `web_search` is not in this package. |
+| **`WebSearchProvider`** | Preferred enum. Strings still accepted. |
+
+Azure / Foundry setup: [OpenAI-compatible provider](../guides/openai-compatible-provider.md#azure-openai-and-foundry).
+
+[Release notes](../../../reference/release-notes/v0.7.16.md).
 
 ## From v0.7.14 to v0.7.15
 
