@@ -86,9 +86,9 @@ Model ids are **whatever the server advertises** (`--served-model-name`, LM Stud
 |---------|----------------|
 | `gemma-4-27b-it` | `vllm` / `sglang` |
 | `local-model` | `llamacpp` / `lmstudio` |
-| Azure deployment name | `azure` (v1 URL only) |
+| Azure / Foundry deployment name | `azure` (v1 URL only) |
 
-**`nucleusiq-openai-compatible` 0.1.1** requires **`nucleusiq>=0.7.13`**.
+**`nucleusiq-openai-compatible` 0.2.0** requires **`nucleusiq>=0.7.13`**.
 
 ### Gemini
 

@@ -13,7 +13,7 @@ NucleusIQ uses provider packages so your agent code stays stable while model bac
 | Package | Category | Status | Install |
 |---------|----------|--------|---------|
 | `nucleusiq-openai` | LLM provider | 🟢 **Stable** — Chat Completions + Responses API | `pip install nucleusiq-openai` |
-| `nucleusiq-openai-compatible` | Inference provider | 🟢 **Stable** — any Chat Completions server (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI **v1**, …); **`nucleusiq>=0.7.13`** | `pip install nucleusiq-openai-compatible` |
+| `nucleusiq-openai-compatible` | Inference provider | 🟢 **Stable 0.2.0** — any Chat Completions server (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI / Foundry **v1**, …); **`nucleusiq>=0.7.13`** | `pip install nucleusiq-openai-compatible` |
 | `nucleusiq-gemini` | LLM provider | 🟢 **Stable** — Google GenAI SDK (GA) | `pip install nucleusiq-gemini` |
 | `nucleusiq-anthropic` | LLM provider | 🟢 **Stable 0.2.3** — Claude Messages API (`anthropic` SDK); nested structured-output fix; **`nucleusiq>=0.7.12`** | `pip install nucleusiq-anthropic` |
 | `nucleusiq-groq` | Inference provider | 🟢 **Stable** — Groq Chat Completions (`groq` SDK); **`nucleusiq>=0.7.12`** | `pip install nucleusiq-groq` |
@@ -198,7 +198,7 @@ Each provider can expose server-side tools:
 
 Native tools are accessed via provider-specific factories (`OpenAITool`, `GeminiTool`) and can be mixed with framework-level tools in the same agent.
 
-**Cross-provider local search (v0.7.14; SerpApi in v0.7.15):** `from nucleusiq.tools import WebSearchTool` — DuckDuckGo by default, no API key. Paid backends include `provider="serpapi"` (Google organic results, API key only). This is a local tool, not a hosted provider factory. See [Web search](tools/overview.md#web-search).
+**Cross-provider local search (v0.7.14; SerpApi in v0.7.15; `WebSearchProvider` in v0.7.16):** `from nucleusiq.tools import WebSearchProvider, WebSearchTool` — DuckDuckGo by default, no API key. Paid backends include `WebSearchProvider.SERPAPI` (Google organic results, API key only). This is a local tool, not a hosted provider factory. Azure / Foundry and vLLM use this same tool. See [Web search](tools/overview.md#web-search).
 
 ### Cross-provider tools via `nucleusiq-mcp`
 

@@ -2,14 +2,14 @@
 
 Run the same NucleusIQ `Agent` against **vLLM**, **SGLang**, **llama.cpp**, **LM Studio**, or any Chat Completions server.
 
-**Requirements:** **`nucleusiq>=0.7.13`**, **Python ≥3.12**, **`nucleusiq-openai-compatible` 0.1.1**. Full reference: [OpenAI-compatible provider](../guides/openai-compatible-provider.md).
+**Requirements:** **`nucleusiq>=0.7.13`**, **Python ≥3.12**, **`nucleusiq-openai-compatible` 0.2.0**. Full reference: [OpenAI-compatible provider](../guides/openai-compatible-provider.md).
 
 *Always pass `prompt=ZeroShotPrompt().configure(...)`. Always execute a `Task` or a dict with `id` and `objective`. Read `result.output`.*
 
 ## Setup
 
 ```bash
-pip install "nucleusiq>=0.7.15" nucleusiq-openai-compatible
+pip install "nucleusiq>=0.7.16" "nucleusiq-openai-compatible>=0.2.0"
 
 export OPENAI_COMPATIBLE_BASE_URL="http://127.0.0.1:8000/v1"
 export OPENAI_COMPATIBLE_MODEL="gemma-4-27b-it"
@@ -128,25 +128,42 @@ llm = OpenAICompatibleLLM(
 )
 ```
 
-## Azure OpenAI v1
+## Azure OpenAI / Foundry v1
+
+API key — base install, no `[azure]` extra:
 
 ```python
 import os
 
-from nucleusiq_openai_compatible import HeaderAuth, OpenAICompatibleLLM
+from nucleusiq_openai_compatible import OpenAICompatibleLLM
 
 llm = OpenAICompatibleLLM(
-    base_url="https://my-resource.openai.azure.com/openai/v1",
-    model="my-deployment",
+    base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
+    model=os.environ["AZURE_OPENAI_DEPLOYMENT"],  # deployment name
+    api_key=os.environ["AZURE_OPENAI_API_KEY"],
     engine="azure",
-    auth=HeaderAuth("api-key", os.environ["AZURE_OPENAI_API_KEY"]),
 )
 ```
 
-This is the v1 Chat Completions URL, not the Azure SDK and not `/openai/deployments/...`.
+Microsoft Entra ID — install `'nucleusiq-openai-compatible[azure]'` first:
+
+```python
+import os
+
+from nucleusiq_openai_compatible import OpenAICompatibleLLM, entra_token_provider
+
+llm = OpenAICompatibleLLM(
+    base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
+    model=os.environ["AZURE_OPENAI_DEPLOYMENT"],
+    api_key=entra_token_provider(),
+    engine="azure",
+)
+```
+
+This is the v1 Chat Completions URL, not the Azure SDK and not `/openai/deployments/...`. Full Entra setup (identity, role assignment, failures): [Azure OpenAI and Foundry](../guides/openai-compatible-provider.md#azure-openai-and-foundry).
 
 ## Next
 
-- [Provider guide](../guides/openai-compatible-provider.md) — engines, auth strategies, structured-output policy, Azure limits
+- [Provider guide](../guides/openai-compatible-provider.md) — engines, auth strategies, structured-output policy, Azure / Foundry, Entra ID
 - [OpenAI cloud](../guides/openai-provider.md) — Responses API and hosted tools
 - [Ollama native](../guides/ollama-provider.md) — official Ollama SDK, not the `/v1` shim

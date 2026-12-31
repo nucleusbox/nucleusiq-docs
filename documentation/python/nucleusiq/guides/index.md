@@ -16,7 +16,7 @@ Implementation-focused guides for common production patterns.
 | Provider | Package | Version | Status |
 |----------|---------|---------|--------|
 | [OpenAI](openai-provider.md) | `nucleusiq-openai` | **0.7.2** | 🟢 Stable — Chat Completions, Responses API, native tools; `openai<4.0`; `urllib3` floor |
-| [OpenAI-compatible](openai-compatible-provider.md) | `nucleusiq-openai-compatible` | **0.1.1** | 🟢 Stable — vLLM / SGLang / llama.cpp / LM Studio / Azure OpenAI **v1** / any Chat Completions server. Requires **`nucleusiq>=0.7.13`** |
+| [OpenAI-compatible](openai-compatible-provider.md) | `nucleusiq-openai-compatible` | **0.2.0** | 🟢 Stable — vLLM / SGLang / llama.cpp / LM Studio / Azure OpenAI and Foundry **v1** / any Chat Completions server. Requires **`nucleusiq>=0.7.13`** |
 | [Gemini](gemini-provider.md) | `nucleusiq-gemini` | **0.3.2** | 🟢 Stable — google_search / code_execution server-tool observability, thinking, multimodal |
 | [Anthropic](anthropic-provider.md) | `nucleusiq-anthropic` | **0.2.3** | 🟢 Stable — **Phase B** + nested structured-output fix; `anthropic<2` |
 | [Groq](groq-provider.md) | `nucleusiq-groq` | **0.1.2** | 🟢 Stable — Chat Completions, local tools, streaming, server-tool emission stub |

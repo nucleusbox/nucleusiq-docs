@@ -4,7 +4,7 @@
 
 ```bash
 pip install nucleusiq
-# Requires Python 3.12+ (v0.7.15)
+# Requires Python 3.12+ (v0.7.16)
 ```
 
 ```bash
@@ -24,10 +24,12 @@ NucleusIQ providers live in independent packages. Install the ones you need:
 === "OpenAI-compatible (self-hosted / BYOM)"
 
     ```bash
-    pip install "nucleusiq>=0.7.15" nucleusiq-openai-compatible
+    pip install "nucleusiq>=0.7.16" "nucleusiq-openai-compatible>=0.2.0"
+    # Entra ID only:
+    # pip install "nucleusiq-openai-compatible[azure]"
     ```
 
-    Use this for **vLLM**, **SGLang**, **TGI**, **llama.cpp**, **LM Studio**, **NVIDIA NIM**, Ollama `/v1`, OpenRouter, Together, and **Azure OpenAI v1**. See the [OpenAI-compatible provider guide](guides/openai-compatible-provider.md).
+    Use this for **vLLM**, **SGLang**, **TGI**, **llama.cpp**, **LM Studio**, **NVIDIA NIM**, Ollama `/v1`, OpenRouter, Together, and **Azure OpenAI / Foundry v1**. The base install covers Azure **API key**. Entra ID needs the `[azure]` extra. See the [OpenAI-compatible provider guide](guides/openai-compatible-provider.md).
 
 === "Gemini"
 
@@ -41,7 +43,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-anthropic
     ```
 
-    Stable — pin if needed: `pip install "nucleusiq>=0.7.15" "nucleusiq-anthropic>=0.2.3,<0.3"`
+    Stable — pin if needed: `pip install "nucleusiq>=0.7.16" "nucleusiq-anthropic>=0.2.3,<0.3"`
 
 === "Groq"
 
@@ -49,7 +51,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-groq
     ```
 
-    Stable — pin if needed: `pip install "nucleusiq>=0.7.15" "nucleusiq-groq>=0.1.2,<0.2"`
+    Stable — pin if needed: `pip install "nucleusiq>=0.7.16" "nucleusiq-groq>=0.1.2,<0.2"`
 
 === "Ollama"
 
@@ -57,7 +59,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install nucleusiq nucleusiq-ollama
     ```
 
-    Stable native Ollama API — pin if needed: `pip install "nucleusiq>=0.7.15" "nucleusiq-ollama>=0.2.3,<0.3"`. For Ollama's OpenAI `/v1` shim, use `nucleusiq-openai-compatible` instead.
+    Stable native Ollama API — pin if needed: `pip install "nucleusiq>=0.7.16" "nucleusiq-ollama>=0.2.3,<0.3"`. For Ollama's OpenAI `/v1` shim, use `nucleusiq-openai-compatible` instead.
 
 === "Both (OpenAI + Gemini)"
 
@@ -86,7 +88,7 @@ NucleusIQ providers live in independent packages. Install the ones you need:
     pip install "nucleusiq[mcp]" nucleusiq-anthropic     # or any provider
 
     # Or pin the adapter directly
-    pip install "nucleusiq>=0.7.15" "nucleusiq-mcp>=0.1.2,<0.2"
+    pip install "nucleusiq>=0.7.16" "nucleusiq-mcp>=0.1.2,<0.2"
     ```
 
     **Stable** — universal MCP adapter built on the official **`mcp`** SDK. Works with **every** provider (OpenAI, Anthropic, Gemini, Groq, Ollama, OpenAI-compatible). Supports **stdio + Streamable HTTP + SSE** transports and Bearer / OAuth 2.1 / Env / custom-header auth. Requires **`nucleusiq>=0.7.12`** and **`mcp>=1.30.0,<2`**. See the [MCP integration guide](guides/mcp-integration.md).
@@ -159,6 +161,16 @@ except PackageNotFoundError:
     export OPENAI_COMPATIBLE_BASE_URL=http://127.0.0.1:8000/v1
     export OPENAI_COMPATIBLE_MODEL=gemma-4-27b-it
     # export OPENAI_COMPATIBLE_API_KEY=...   # omit if the server has no key
+
+    # Azure / Foundry: pass these as constructor arguments.
+    # The provider does not read AZURE_OPENAI_* itself.
+    # export AZURE_OPENAI_ENDPOINT=https://YOUR-RESOURCE.services.ai.azure.com/openai/v1
+    # export AZURE_OPENAI_DEPLOYMENT=your-deployment-name
+    # export AZURE_OPENAI_API_KEY=...          # API-key path
+    # Entra service principal:
+    # export AZURE_TENANT_ID=...
+    # export AZURE_CLIENT_ID=...
+    # export AZURE_CLIENT_SECRET=...
     ```
 
 === "Gemini"
@@ -197,11 +209,11 @@ except PackageNotFoundError:
     ```bash
     # Default WebSearchTool() uses DuckDuckGo — no key.
     # Paid backends read these if you do not pass api_key=:
-    # export SERPAPI_API_KEY=...     # provider="serpapi" (v0.7.15)
-    # export SERPER_API_KEY=...
+    # export SERPAPI_API_KEY=...     # WebSearchProvider.SERPAPI (v0.7.15)
+    # export SERPER_API_KEY=...      # WebSearchProvider.SERPER — not a SerpApi key
     # export BRAVE_API_KEY=...
     # export TAVILY_API_KEY=...
-    # export GOOGLE_API_KEY=...      # provider="google" also needs GOOGLE_CSE_ID
+    # export GOOGLE_API_KEY=...      # WebSearchProvider.GOOGLE also needs GOOGLE_CSE_ID
     # export GOOGLE_CSE_ID=...
     ```
 
@@ -241,8 +253,8 @@ NucleusIQ is a monorepo with independently installable packages:
 
 | Package | Version | Description | Depends on |
 |---------|---------|-------------|-----------|
-| `nucleusiq` | **0.7.15** | Core framework; `WebSearchTool` including SerpApi; security floors; optional **`nucleusiq[http]`**, **`nucleusiq[mcp]`**. **Python ≥3.12** | — |
-| `nucleusiq-openai-compatible` | **0.1.1** | Self-hosted / BYOM Chat Completions (vLLM, SGLang, llama.cpp, LM Studio, Azure OpenAI v1, …) | `nucleusiq>=0.7.13` |
+| `nucleusiq` | **0.7.16** | Core framework; `WebSearchTool` / `WebSearchProvider`; optional **`nucleusiq[http]`**, **`nucleusiq[mcp]`**. **Python ≥3.12** | — |
+| `nucleusiq-openai-compatible` | **0.2.0** | Self-hosted / BYOM Chat Completions; Azure / Foundry v1 API key or optional Entra `[azure]` extra | `nucleusiq>=0.7.13` |
 | `nucleusiq-openai` | **0.7.2** | OpenAI cloud (Chat Completions + Responses API); `openai<4.0`; `urllib3>=2.8.0` | `nucleusiq>=0.7.12` |
 | `nucleusiq-gemini` | **0.3.2** | Google Gemini provider; `urllib3>=2.8.0`, `pyasn1>=0.6.5` | `nucleusiq>=0.7.12` |
 | `nucleusiq-anthropic` | **0.2.3** | Claude Messages API (`anthropic` SDK); `anthropic<2` | `nucleusiq>=0.7.12`, `anthropic>=0.40,<2` |

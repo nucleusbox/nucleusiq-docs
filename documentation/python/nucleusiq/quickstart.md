@@ -99,7 +99,7 @@ async def main():
 asyncio.run(main())
 ```
 
-`api_key` is optional — omit it for an unauthenticated local server. Azure OpenAI **v1** uses `engine="azure"` and `HeaderAuth("api-key", ...)`. Do **not** use `nucleusiq-openai` (`BaseOpenAI`) for self-hosted servers.
+`api_key` is optional — omit it for an unauthenticated local server. Azure OpenAI / Foundry **v1** uses `engine="azure"` and either `api_key=` (resource key) or `api_key=entra_token_provider()` after installing `[azure]`. Do **not** use `nucleusiq-openai` (`BaseOpenAI`) for self-hosted servers. See [Azure OpenAI and Foundry](guides/openai-compatible-provider.md#azure-openai-and-foundry).
 
 ## With Gemini
 

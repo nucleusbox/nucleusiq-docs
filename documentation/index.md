@@ -72,31 +72,37 @@ Choose your path based on where you are today:
 
 ---
 
-## What's new in v0.7.15 — SerpApi + security floors ✨
+## What's new in v0.7.16 — Azure / Foundry + WebSearchProvider ✨
 
-!!! success "SerpApi web search, patched dependencies, Python 3.12"
+!!! success "Azure OpenAI and Foundry Chat Completions, optional Entra ID"
 
-    **v0.7.15** adds **`WebSearchTool(provider="serpapi")`** — Google organic results with an API key only, no Programmable Search Engine id. It is also a coordinated **security release**: runtime floors in published packages so `pip install` resolves patched `certifi`, `pyjwt`, `urllib3`, `mcp`, `pyasn1`, and `filelock`. Every package now requires **Python ≥3.12**.
+    **v0.7.16** documents `WebSearchTool` with **`WebSearchProvider`**. **`nucleusiq-openai-compatible` 0.2.0** makes Azure OpenAI / Microsoft Foundry usable on the v1 Chat Completions URL: API key on the base install, Microsoft Entra ID with the optional `[azure]` extra.
 
     | Package | Version | Notes |
     |---------|---------|-------|
-    | **`nucleusiq`** | **`0.7.15`** | SerpApi backend; `[http]` `urllib3>=2.8.0` |
-    | **`nucleusiq-openai`** | **`0.7.2`** | `openai<4.0`; `urllib3>=2.8.0` |
-    | **`nucleusiq-anthropic`** | **`0.2.3`** | `anthropic<2` |
-    | **`nucleusiq-gemini`** | **`0.3.2`** | `urllib3` / `pyasn1` floors |
-    | **`nucleusiq-mcp`** | **`0.1.2`** | `mcp>=1.30.0`; `[oauth]` `pyjwt>=2.15.0` |
-    | **`nucleusiq-openai-compatible`** | **`0.1.1`** | `certifi` + `filelock` floors |
-    | **`nucleusiq-groq`** / **`nucleusiq-ollama`** | **`0.1.2`** / **`0.2.3`** | Python ≥3.12 |
+    | **`nucleusiq`** | **`0.7.16`** | `WebSearchProvider` in docs and examples; strings still accepted |
+    | **`nucleusiq-openai-compatible`** | **`0.2.0`** | Azure / Foundry v1; `[azure]` extra for Entra only |
+    | **`nucleusiq-openai`** | **`0.7.2`** | unchanged |
+    | **`nucleusiq-anthropic`** | **`0.2.3`** | unchanged |
+    | **`nucleusiq-gemini`** | **`0.3.2`** | unchanged |
+    | **`nucleusiq-mcp`** | **`0.1.2`** | unchanged |
+    | **`nucleusiq-groq`** / **`nucleusiq-ollama`** | **`0.1.2`** / **`0.2.3`** | unchanged |
 
-    [Web search — SerpApi](python/nucleusiq/tools/overview.md#serpapi){ .md-button .md-button--primary } · [Release notes — v0.7.15](reference/release-notes/v0.7.15.md){ .md-button } · [Install](python/nucleusiq/install.md){ .md-button }
+    [Azure / Foundry](python/nucleusiq/guides/openai-compatible-provider.md#azure-openai-and-foundry){ .md-button .md-button--primary } · [Release notes — v0.7.16](reference/release-notes/v0.7.16.md){ .md-button } · [Install](python/nucleusiq/install.md){ .md-button }
 
-    Previous line: [v0.7.14](reference/release-notes/v0.7.14.md) — Autonomous harness hardening.
+    Previous line: [v0.7.15](reference/release-notes/v0.7.15.md) — SerpApi + security floors.
 
 ```python
-from nucleusiq.tools import WebSearchTool
+from nucleusiq.tools import WebSearchProvider, WebSearchTool
+from nucleusiq_openai_compatible import OpenAICompatibleLLM
 
-# DuckDuckGo remains the default (no key). SerpApi needs SERPAPI_API_KEY.
-tools = [WebSearchTool(provider="serpapi")]
+llm = OpenAICompatibleLLM(
+    base_url="https://YOUR-RESOURCE.services.ai.azure.com/openai/v1",
+    model="your-deployment-name",
+    api_key="YOUR-AZURE-API-KEY",
+    engine="azure",
+)
+tools = [WebSearchTool(provider=WebSearchProvider.SERPAPI)]
 ```
 
 Requires **Python 3.12+**. Self-hosted / BYOM: [OpenAI-compatible provider](python/nucleusiq/guides/openai-compatible-provider.md) (`nucleusiq>=0.7.13`).
@@ -259,7 +265,7 @@ Requires **Python 3.12+**. Self-hosted / BYOM: [OpenAI-compatible provider](pyth
 - **AgentResult response contract** — typed, immutable Pydantic model
 - **Gemini tool-calling fixes** — `$ref`/`$defs` inlining
 
-Current packages (all 🟢 Stable as of **v0.7.15** / 2026-12-19): `nucleusiq` **0.7.15**, `nucleusiq-openai-compatible` **0.1.1**, `nucleusiq-openai` **0.7.2**, `nucleusiq-gemini` **0.3.2**, `nucleusiq-anthropic` **0.2.3**, `nucleusiq-groq` **0.1.2**, `nucleusiq-ollama` **0.2.3**, `nucleusiq-mcp` **0.1.2**. Every package requires **Python ≥3.12**. OpenAI-compatible still floors on `nucleusiq>=0.7.13`; the others stay on `>=0.7.12`.
+Current packages (all 🟢 Stable as of **v0.7.16** / 2026-12-31): `nucleusiq` **0.7.16**, `nucleusiq-openai-compatible` **0.2.0**, `nucleusiq-openai` **0.7.2**, `nucleusiq-gemini` **0.3.2**, `nucleusiq-anthropic` **0.2.3**, `nucleusiq-groq` **0.1.2**, `nucleusiq-ollama` **0.2.3**, `nucleusiq-mcp` **0.1.2**. Every package requires **Python ≥3.12**. OpenAI-compatible still floors on `nucleusiq>=0.7.13`; the others stay on `>=0.7.12`.
 
 See the [full changelog](reference/changelog.md).
 
